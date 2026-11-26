@@ -26,22 +26,25 @@ The decision is whether to change the Q1 2027 sales plan or fund a recovery acti
 
 ### Structure
 
-A horizontal three-tier chart on one shared monthly category axis:
+A horizontal three-tier chart on one shared monthly category axis. Rendered top to bottom, the tiers are:
 
-1. **Primary tier:** grouped columns for AC and PL.
-2. **Secondary tier:** absolute variance columns (`ΔPL`).
-3. **Tertiary tier:** relative variance pins (`ΔPL%`).
+1. **Top tier — relative variance pins (`ΔPL%`).**
+2. **Middle tier — absolute variance columns (`ΔPL`).**
+3. **Bottom tier — primary AC and PL columns.**
 
-The tiers answer three questions in order: What happened? How large is the gap in money? How large is the gap relative to plan?
+Read bottom to top, the tiers answer three questions in order: What happened? How large is the gap in money? How large is the gap relative to plan?
 
 ### Visual specification
 
 - Landscape page; the three tiers share the same 12 monthly categories.
-- Primary tier height about 55% of the chart area; secondary about 25%; tertiary about 20%.
+- Tier order, top to bottom: relative-variance pins (`ΔPL%`), absolute-variance columns (`ΔPL`), primary AC/PL base columns. The primary chart sits at the bottom, as CO 4.2 specifies for horizontal charts.
+- Plot-area heights, in relative units: primary tier 55; secondary tier (`ΔPL`) 10.3 (55 × 3/16); tertiary tier (`ΔPL%` pins) 20. These heights are the value-axis extents of each tier's plot area; tick labels, tier labels, and spacing sit outside them. The 16:3 ratio between the primary and `ΔPL` plot areas matches their 16 mEUR and 3 mEUR value spans. Sizing whole tier boxes, labels included, at 55:10.3 would not keep the plot areas at 16:3. The pin tier is sized independently because percent is a different unit.
 - Grouped columns: AC and PL overlap; PL is the reference behind AC; each column is 2/3 of the category width, with the reference offset according to creation date.
 - Secondary tier: absolute variance columns of the same width as the base columns, on a scale that includes zero; positive bars above the zero line, negative below.
 - Tertiary tier: very thin pins; pin head filled to show AC; labels outside the pin in the direction of change.
-- Value scales: primary 0–16 mEUR; secondary −2.0 to +1.0 mEUR; tertiary −15% to +10%. Each tier has its own axis and a clear zero line.
+- Value scales: primary 0–16 mEUR; secondary −2.0 to +1.0 mEUR. Both use EUR m, so they must use the same mEUR per unit of plot-area height: 55 / 16 ≈ 3.44 plot-height units per mEUR, and 10.3 / 3 ≈ 3.43. Do not use scale bands. Tertiary pins are percentages (−15% to +10%) on their own axis; percent is a different unit, so this tier is not drawn on the mEUR scale. Each tier has its own value axis and a clear zero line.
+- Source requirement for the two mEUR tiers: “For horizontal charts the secondary chart appears above the primary chart… Both the primary and the secondary charts have their own value axes. Value axes showing the same currency or the same physical unit should be scaled identically.” (CO 4.2, p. 149)
+- Source requirement for the variance tier: “If absolute variances are displayed in columns or bars … these variance columns or bars have the same width and the same scale as the corresponding base value columns or bars.” (UN 4.1, p. 51)
 - Legend: once, above the primary tier, `AC` solid dark and `PL` outlined. The variance tiers are named in their tier labels, not with a second legend.
 - Data labels: label the last month and the extrema; label every variance bar/pin because the variance is the message. Use at most three digits (for example, `−0.8`, `−4.6%`).
 - Gridlines: none; the zero line and labels carry the reference.
@@ -78,6 +81,9 @@ The tiers answer three questions in order: What happened? How large is the gap i
 ### Integrity checks
 
 - [ ] Primary, secondary, and tertiary tiers share the same monthly categories.
+- [ ] The primary (0–16 mEUR, plot-area height 55) and the absolute-variance tier (−2.0 to +1.0 mEUR, plot-area height 10.3) use the same mEUR per unit of plot-area height (55 / 16 ≈ 10.3 / 3 ≈ 3.4 plot-height units per mEUR); no scale band is used.
+- [ ] Tier order top to bottom is relative-variance pins, absolute `ΔPL` columns, primary AC/PL base columns.
+- [ ] The `ΔPL%` tier is sized independently because percent is a different unit; it is not plotted on the mEUR scale.
 - [ ] The primary value axis starts at zero; the variance axes include zero and are not truncated.
 - [ ] Grouped columns are not a stacked chart; AC and PL are not added together.
 - [ ] `ΔPL` and `ΔPL%` are not confused; no percentage-point claim is made for an absolute measure.
@@ -99,6 +105,8 @@ The tiers answer three questions in order: What happened? How large is the gap i
 - Adding a 12 × 24 table of every month and product to the same page.
 - Using a logarithmic axis for absolute sales without the CH 1.2 exception.
 - Treating the variance column’s solid fill as sufficient without applying the impact color.
+- Using a scale band between the two EUR m tiers instead of scaling them identically.
+- Sizing the 3 mEUR variance tier's plot area at height 25, which would stretch the same unit relative to the base.
 
 ## Example 2 — Structure Analysis with Remainder
 

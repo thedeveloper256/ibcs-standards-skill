@@ -2,6 +2,7 @@
 set -euo pipefail
 
 REPO="thedeveloper256/ibcs-standards-skill"
+REF="${IBCS_SKILL_REF:-main}"
 TARGET=".opencode/skills/ibcs-standards"
 GLOBAL=0
 FORCE=0
@@ -27,6 +28,12 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
+ref_pattern='^[A-Za-z0-9._/-]+$'
+if [[ ! "$REF" =~ $ref_pattern || "$REF" == *..* ]]; then
+  echo "Invalid ref '$REF'. Use a branch, tag, or commit SHA (letters, digits, '.', '_', '/', '-'; no '..')." >&2
+  exit 2
+fi
+
 if [ "$GLOBAL" -eq 1 ]; then
   TARGET="$HOME/.config/opencode/skills/ibcs-standards"
 fi
@@ -37,7 +44,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-curl -fsSL "https://github.com/$REPO/archive/refs/heads/main.tar.gz" -o "$TMP/repo.tar.gz"
+curl -fsSL "https://github.com/$REPO/archive/$REF.tar.gz" -o "$TMP/repo.tar.gz"
 tar -xzf "$TMP/repo.tar.gz" -C "$TMP"
 
 SOURCE_ROOT="$(find "$TMP" -maxdepth 1 -type d -name 'ibcs-standards-skill-*' | head -n 1)"

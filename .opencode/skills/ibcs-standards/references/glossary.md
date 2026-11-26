@@ -38,6 +38,8 @@ Terms are defined as used in IBCS v2.0. Rule IDs point to the reference file whe
 
 **Brinton, Willard Cope.** Author of *Graphic Methods for Presenting Facts* (1914), cited as a source for perceptual principles.
 
+**Budget scenario (BU).** A planned scenario of its own: predicted, not materialized data, abbreviated `BU` (Plan is `PL`). Visualized with an outlined area, like `PL`. See **Plan scenario** and UN 3.2, pp. 43, 45.
+
 **Business communication.** See **Business reporting**.
 
 **Business measure.** See **Measure**.
@@ -49,6 +51,8 @@ Terms are defined as used in IBCS v2.0. Rule IDs point to the reference file whe
 **Category label.** A text label identifying a category on an axis. Write it horizontally where possible. See UN 2.3.
 
 **Category width.** The space allocated to one category on an axis. It can encode the period type; longer periods get wider segments. See UN 3.3.
+
+**CAGR.** Commonly expanded as “compound annual growth rate.” IBCS shows it as an optional trend-arrow calculation-method label but does not define the acronym or prescribe a formula. See UN 5.1, p. 63.
 
 **Chart.** A graphical visual in which components such as columns, bars, and lines represent data. See EX 1.1.
 
@@ -86,7 +90,7 @@ Terms are defined as used in IBCS v2.0. Rule IDs point to the reference file whe
 
 **Chart, overlay.** A combined chart in which two or more basic charts overlap on the same category axis. See CO 4.1.
 
-**Chart, pie.** A circular chart dividing a total into sectors. Replace it with bars or stacked columns except for narrow map applications with few values. See EX 2.1.
+**Chart, pie.** A circular chart dividing a total into sectors. Replace it with bars or stacked columns; a point-positioned pie on a map is an example of a useful application, with two or three values as a general recommendation. See EX 2.1.
 
 **Chart, radar (spider, net).** A circular chart with axes radiating from a center. It has no advantage over bars for typical business data; use only when the circular arrangement has meaning. See EX 2.3.
 
@@ -275,6 +279,8 @@ Terms are defined as used in IBCS v2.0. Rule IDs point to the reference file whe
 **Playfair, William.** Author of *The Commercial and Political Atlas* (1786), cited as a source for perceptual principles.
 
 **Presentation.** Presentation material such as slides and handouts. IBCS visual rules apply to the material, not the spoken delivery. See `framework.md`.
+
+**Previous year scenario (PY).** Measured data from the preceding year, used as a reference in scenario comparisons and visualized with a solid light fill. See UN 3.2.
 
 ## R
 

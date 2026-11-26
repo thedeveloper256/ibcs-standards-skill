@@ -77,42 +77,101 @@ rel_var = np.full_like(ac, np.nan, dtype=float)
 np.divide(ac - pl, pl, out=rel_var, where=pl > 0)
 rel_var *= 100
 
-fig, (ax1, ax2, ax3) = plt.subplots(
-    3, 1, figsize=(12, 7), sharex=True,
-    gridspec_kw={"height_ratios": [3.2, 1.4, 1.0]}, constrained_layout=True
+# Impact color helper for UN 4.1: green = desirable, red = undesirable,
+# blue = neutral or ambiguous. Color is semantic, not arithmetic (UN 4.1, p. 52).
+# Blue is returned only when neutral=True is passed explicitly. Zero and NaN have
+# no impact sign, so they fall back to the solid scenario gray #4D4D4D; that
+# zero-color choice is a non-normative local rendering decision, not an IBCS rule.
+DESIRABLE, UNDESIRABLE, NEUTRAL, NO_IMPACT = "#00B050", "#C00000", "#0070C0", "#4D4D4D"
+
+
+def variance_color(value, higher_is_better=True, neutral=False):
+    if neutral:
+        return NEUTRAL
+    if value is None or value == 0 or np.isnan(value):
+        return NO_IMPACT
+    is_positive = value > 0
+    return DESIRABLE if is_positive == higher_is_better else UNDESIRABLE
+
+
+w = 0.66
+
+
+def nice_floor(value, step):
+    return step * np.floor(value / step)
+
+
+def nice_ceil(value, step):
+    return step * np.ceil(value / step)
+
+
+# Value-axis limits come from the data; the padding and rounding steps are
+# illustrative. Both EUR m tiers include zero.
+base_lo, base_hi = 0.0, nice_ceil(1.2 * max(ac.max(), pl.max()), 2)  # 0 to 16 here
+abs_lo = nice_floor(min(abs_var.min(), 0) - 0.3, 1)                  # -2 here
+abs_hi = nice_ceil(max(abs_var.max(), 0) + 0.3, 1)                   # +1 here
+finite = rel_var[np.isfinite(rel_var)]
+pin_lo = nice_floor(min(finite.min() if finite.size else 0, 0) - 2, 5)
+pin_hi = nice_ceil(max(finite.max() if finite.size else 0, 0) + 2, 5)
+
+# height_ratios set the plot-area (axes) heights, i.e. the value-axis extents;
+# tick labels, tier labels, and spacing sit outside them. Base and ΔPL plot heights
+# are proportional to their mEUR spans (16:3 here), so both tiers show the same
+# mEUR per unit of height (CO 4.2, p. 149; UN 4.1, p. 51). The pin tier uses its
+# own unit (%) and is sized independently.
+BASE_HEIGHT, PIN_HEIGHT = 55, 20
+base_span, abs_span = base_hi - base_lo, abs_hi - abs_lo
+abs_height = BASE_HEIGHT * abs_span / base_span  # 55 * 3/16 = 10.3 here
+
+fig, (ax_pins, ax_abs, ax_base) = plt.subplots(
+    3, 1, figsize=(12, 7), sharex=True, sharey=False,
+    # Top to bottom: pins, absolute variance, base.
+    gridspec_kw={"height_ratios": [PIN_HEIGHT, abs_height, BASE_HEIGHT]},
+    constrained_layout=True,
 )
 
-# Primary tier: grouped columns, each 2/3 category width, reference behind.
-w = 0.66
-ax1.bar(x + 0.08, pl, width=w, facecolor="none", edgecolor="#4D4D4D",
-        linewidth=1.2, label="PL", zorder=2)
-ax1.bar(x - 0.08, ac, width=w, color="#4D4D4D", label="AC", zorder=3)
-ax1.set_ylim(bottom=0)
-ax1.set_ylabel("EUR m")
-ax1.legend(frameon=False, ncol=2, loc="upper left")
-ax1.spines[["top", "right"]].set_visible(False)
-
-# Secondary tier: absolute variance, same width as base.
-colors = ["#00B050" if v > 0 else "#C00000" if v < 0 else "#0070C0" for v in abs_var]
-ax2.bar(x, abs_var, width=w, color=colors)
-ax2.axhline(0, color="#4D4D4D", linewidth=0.8)
-ax2.set_ylabel("ΔPL")
-
-# Tertiary tier: relative variance pins.
+# Top tier: relative variance pins.
 # Pin body = impact hue; pin head = minuend scenario fill (solid dark for AC).
-pin_colors = ["#00B050" if v > 0 else "#C00000" if v < 0 else "#0070C0" for v in rel_var]
-ax3.bar(x, rel_var, width=0.10, color=pin_colors)
-ax3.scatter(x, rel_var, marker="s", s=18, color="#4D4D4D", zorder=3)
-ax3.axhline(0, color="#4D4D4D", linewidth=0.8)
-ax3.set_ylabel("ΔPL%")
-ax3.set_xticks(x, months)
+pin_colors = [variance_color(v, higher_is_better=True) for v in rel_var]
+ax_pins.bar(x, rel_var, width=0.10, color=pin_colors)
+ax_pins.scatter(x, rel_var, marker="s", s=18, color="#4D4D4D", zorder=3)
+ax_pins.axhline(0, color="#4D4D4D", linewidth=0.8)
+ax_pins.set_ylim(pin_lo, pin_hi)  # percent: its own unit, not shared with EUR m
+ax_pins.set_ylabel("ΔPL%")
+ax_pins.tick_params(labelbottom=False)
 for xi, v in zip(x, rel_var):
     if np.isnan(v):
-        ax3.annotate("N/A", (xi, 0), ha="center", va="bottom", fontsize=7)
+        ax_pins.annotate("N/A", (xi, 0), ha="center", va="bottom", fontsize=7)
 
-for ax in (ax1, ax2, ax3):
+# Middle tier: absolute variance, same width and scale as the base tier.
+abs_colors = [variance_color(v, higher_is_better=True) for v in abs_var]
+ax_abs.bar(x, abs_var, width=w, color=abs_colors)
+ax_abs.axhline(0, color="#4D4D4D", linewidth=0.8)
+ax_abs.set_ylim(abs_lo, abs_hi)  # EUR m: same mEUR per unit of plot height as the base
+ax_abs.set_ylabel("ΔPL")
+ax_abs.tick_params(labelbottom=False)
+
+# Bottom tier: primary grouped columns, each 2/3 category width, reference behind.
+pl_bars = ax_base.bar(x + 0.08, pl, width=w, facecolor="none", edgecolor="#4D4D4D",
+                      linewidth=1.2, label="PL", zorder=2)
+ac_bars = ax_base.bar(x - 0.08, ac, width=w, color="#4D4D4D", label="AC", zorder=3)
+ax_base.set_ylim(base_lo, base_hi)
+ax_base.set_ylabel("EUR m")
+# Draw order keeps PL behind AC; legend order is AC then PL.
+# Place the legend above the primary/base axes, not inside the plot area.
+ax_base.legend(handles=[ac_bars, pl_bars], labels=["AC", "PL"],
+               frameon=False, ncol=2, loc="lower left",
+               bbox_to_anchor=(0.0, 1.01), borderaxespad=0.0)
+ax_base.set_xticks(x, months)  # month labels only on the bottom base tier
+
+for ax in (ax_pins, ax_abs, ax_base):
     ax.spines[["top", "right"]].set_visible(False)
     ax.tick_params(length=0)
+
+# Integrity check: the two EUR m tiers show the same mEUR per unit of plot height.
+fig.canvas.draw()
+h_abs, h_base = ax_abs.get_position().height, ax_base.get_position().height
+assert np.isclose(abs_span / h_abs, base_span / h_base, rtol=1e-3)
 
 fig.savefig("sales-three-tier.pdf", bbox_inches="tight")
 ```
@@ -133,8 +192,23 @@ labels = ["PL", "Volume", "Price", "Mix", "AC"]
 values = [134.6, -4.8, 1.1, -2.5, 128.4]
 # A negative contribution starts at the prior total and runs down to the new total.
 bottoms = [0, 134.6, 129.8, 130.9, 0]
-colors = ["#FFFFFF", "#C00000", "#00B050", "#C00000", "#4D4D4D"]
-edges = ["#4D4D4D", "#C00000", "#00B050", "#C00000", "#4D4D4D"]
+
+# Every item carries an explicit business impact: +1 desirable, -1 undesirable,
+# 0 = no impact (gray unless neutral=True is passed explicitly), None = not an
+# impact item (reference or actual total).
+impacts = [None, -1, +1, -1, None]
+is_total = [False, False, False, False, True]
+
+colors, edges = [], []
+for impact, total in zip(impacts, is_total):
+    if impact is None:
+        colors.append("#4D4D4D" if total else "#FFFFFF")  # AC solid; PL outlined
+        edges.append("#4D4D4D")
+    else:
+        color = variance_color(impact, higher_is_better=True)  # helper above
+        colors.append(color)
+        edges.append(color)
+
 ax.bar(labels, values, bottom=bottoms, width=0.66,
        color=colors, edgecolor=edges, linewidth=1.2)
 ax.axhline(0, color="#4D4D4D", linewidth=0.8)
@@ -163,6 +237,8 @@ fig.show()
 ```
 
 ### plotly: built-in waterfall (verify IBCS fit)
+
+**Warning:** Plotly’s `increasing`/`decreasing` colors follow the **arithmetic sign only**; they do not encode business impact. A negative cost contribution can be favorable, and a positive price contribution can be either. For cost measures or per-item business impact, build a manual waterfall with `go.Bar` and `base=` and derive each color from an explicit impact value. The built-in example below is valid only for higher-is-better data such as sales.
 
 ```python
 import plotly.graph_objects as go

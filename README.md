@@ -66,8 +66,10 @@ The copy in this repo is at `.opencode/skills/ibcs-standards/`. Copy that folder
 Also in the repo:
 
 - `AGENTS.md`: a pointer for Codex-style and other `AGENTS.md`-based harnesses.
-- `scripts/verify_skill.py`: checks rule counts, entry schema, router targets, coverage map, and required files. It auto-detects `.opencode/`, `.claude/`, `.agents/`, or `skills/`, and accepts `--skill-dir` for any other location.
+- `scripts/verify_skill.py`: structural verifier. It checks the exact rule counts, the full rule-entry schema including `See also`, numeric source pages, all 35 top-level overviews, rule and completeness-map titles and page consistency, skill-local Markdown and asset references, chart and table citations, required bold glossary headwords, hatch-token semantics, and the narrow EX 2.1, CH 5, and pin-wording checks. It auto-detects `.opencode/`, `.claude/`, `.agents/`, or `skills/`, and accepts `--skill-dir` for any other location.
 - `scripts/install-skill.ps1` and `scripts/install-skill.sh`: one-command installers.
+- `tests/test_verify_skill.py`: mutation tests that run the verifier against throwaway copies of the skill package.
+- `tests/test_installers.py`: end-to-end tests for both installers, using local archive fixtures and stubbed download transport instead of the network.
 - `docs/media/demo.gif` and `docs/media/social-preview.png`: the workflow demo and GitHub social card.
 - `docs/superpowers/specs/2026-10-20-ibcs-standards-skill-design.md`: design and acceptance criteria.
 - `BENCHMARK.md`: current closed-book evaluation summary.
@@ -76,7 +78,7 @@ The source PDF is not redistributed in this repository.
 
 ## Install
 
-The skill is plain Markdown. `SKILL.md` is the entry point; all references are relative to it. Copy the whole `ibcs-standards` folder and keep its name. Copying only `SKILL.md` leaves the references behind.
+The skill is plain Markdown. `SKILL.md` is the entry point; its router paths are relative to `SKILL.md`, while references inside other skill files are relative to their containing file. Copy the whole `ibcs-standards` folder and keep its name. Copying only `SKILL.md` leaves the references behind.
 
 ### One command
 
@@ -103,6 +105,53 @@ curl -fsSL https://raw.githubusercontent.com/thedeveloper256/ibcs-standards-skil
 ```
 
 Use `--global` with the bash script, or `-Global` with the PowerShell script, for a global OpenCode install.
+
+### Reinstall or upgrade
+
+Both installers keep an existing skill folder and stop unless you pass the force flag. Add `-Force` for PowerShell or `--force` for bash to replace it:
+
+```powershell
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/thedeveloper256/ibcs-standards-skill/main/scripts/install-skill.ps1))) -Force
+```
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thedeveloper256/ibcs-standards-skill/main/scripts/install-skill.sh | bash -s -- --force
+```
+
+`irm … | iex` cannot forward parameters to the script, so the PowerShell one-liner wraps it in a scriptblock to pass `-Force`. The same pattern works with `-Global` or `-Target`.
+
+### Pin a ref
+
+Both installers download the repository archive for a ref. The ref can be a branch, tag, or commit SHA, and it defaults to `main`. `main` tracks the latest changes and is the compatibility default, but it can move, so two installs from `main` are not guaranteed to produce the same files. For production or reproducible installs, pin an immutable commit SHA.
+
+The ref comes from the `IBCS_SKILL_REF` environment variable in both installers. The PowerShell installer also accepts an explicit `-Ref` parameter, which overrides the environment variable. Because `irm … | iex` cannot pass parameters directly, the environment variable is the practical way to pin a ref there:
+
+```powershell
+$env:IBCS_SKILL_REF = 'main'
+irm https://raw.githubusercontent.com/thedeveloper256/ibcs-standards-skill/main/scripts/install-skill.ps1 | iex
+```
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/thedeveloper256/ibcs-standards-skill/main/scripts/install-skill.sh | IBCS_SKILL_REF=main bash
+```
+
+To install a specific commit reproducibly, use the same user-supplied `<commit-sha>` in the raw script URL and in the ref selection: `-Ref` for PowerShell, `IBCS_SKILL_REF` for bash. The URL selects the installer script; the ref selects the repository archive that the script downloads.
+
+```powershell
+$ref = '<commit-sha>'
+& ([scriptblock]::Create((irm "https://raw.githubusercontent.com/thedeveloper256/ibcs-standards-skill/$ref/scripts/install-skill.ps1"))) -Ref $ref
+```
+
+```bash
+REF='<commit-sha>'
+curl -fsSL "https://raw.githubusercontent.com/thedeveloper256/ibcs-standards-skill/$REF/scripts/install-skill.sh" | IBCS_SKILL_REF="$REF" bash
+```
+
+Replace `<commit-sha>` with the commit you want to install. To replace an existing install in the pinned examples, add `-Force` for PowerShell or `-s -- --force` for bash.
+
+Ref selection exists only in installers from the commit that introduced `IBCS_SKILL_REF` and later. An older installer script ignores `IBCS_SKILL_REF` and installs `main` (bash), or rejects the unknown `-Ref` parameter (PowerShell). Pin a commit at or after that change.
+
+Both installers accept only refs made of letters, digits, `.`, `_`, `/`, and `-`, and reject any ref containing `..`. An invalid ref stops the installer before it creates a temp directory or downloads anything.
 
 | Harness | Project install | Global install |
 |---|---|---|
@@ -211,11 +260,19 @@ The verifier checks `.opencode/` first, then `.claude/`, `.agents/`, and `skills
 python scripts/verify_skill.py --skill-dir "C:\path\to\ibcs-standards"
 ```
 
-It checks the exact rule counts (SI 14, UN 18, CH 15, SA 14, ST 14, EX 14, CO 16), the 105-row completeness map, required rule-entry fields, router targets, JSON validity, and required sections.
+It checks the exact rule counts (SI 14, UN 18, CH 15, SA 14, ST 14, EX 14, CO 16), the 105 mapped rule IDs, the full rule-entry schema including nonempty `See also` fields, numeric source pages, all 35 top-level overviews, rule and completeness-map title and page consistency, skill-local Markdown and asset references, chart and table citations, required bold glossary headwords, hatch-token semantics, and the narrow EX 2.1, CH 5, and pin-wording checks. It also validates JSON, router targets, required sections, and required files.
+
+Run the automated tests as well:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+The tests use temporary state only. `tests/test_verify_skill.py` runs the verifier against throwaway copies of the skill package and mutates them to confirm the checks fail when they should. `tests/test_installers.py` runs both installers against local archive fixtures with stubbed download transport, so it needs no network. Test discovery reports the current test count; this README does not hard-code one.
 
 ## Evaluation
 
-The closed-book evaluation scored 94.0% with the skill and 44.9% without it across five tasks: rule retrieval, page design, audit, encoding, and tool implementation. The page-design task scores 9/9 with a shared legend and full integrity checks.
+The current run (iteration 3) scored 94.0% with the skill and 44.9% without it across five tasks: rule retrieval, page design, audit, encoding, and tool implementation. In that same current run, the page-design task scores 9/9 with a shared legend and full integrity checks.
 
 See [`BENCHMARK.md`](BENCHMARK.md) for the per-task results and caveats. These are development evaluations, not a certification or a guarantee of correctness.
 

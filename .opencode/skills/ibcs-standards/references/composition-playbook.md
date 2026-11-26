@@ -167,7 +167,7 @@ Use the selection matrix in `chart-and-table-catalog.md`. The short version:
 
 | Replace | With | Exception |
 |---|---|---|
-| Pie/ring | Bars, stacked columns | Point-positioned pie on a map, two or three values, for market size/share. |
+| Pie/ring | Bars, stacked columns | Point-positioned pie on a map: an example of a useful application, not an exclusive exception; two or three values as a general recommendation. |
 | Gauge/speedometer | Bars/columns | Real-time monitoring, semantic current-deviation coloring, clear target, no better alternative. |
 | Radar/spider | Bars | Genuine two-dimensional analysis or meaningful circular arrangement. |
 | Funnel | Bars or proportional shape | Shape encodes a real process and area is proportional. |

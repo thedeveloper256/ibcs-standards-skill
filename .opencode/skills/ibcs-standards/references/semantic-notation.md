@@ -20,7 +20,7 @@ This is the working reference for IBCS notation. It encodes content so that simi
 - The outline of plan/budget suggests that the area will “fill up” when actual data materializes.
 - Forecast keeps the outline and adds dark hatch stripes; the stripe color corresponds to measured data.
 - In a time series with multiple periods, do not lighten every earlier period; the light previous-period fill is for a scenario comparison, not for ordinary history.
-- Exact color codes are not prescribed. Keep the chosen values consistent within the organization; `assets/starter-tokens.json` is a non-normative starting point.
+- Exact color codes are not prescribed. Keep the chosen values consistent within the organization; `../assets/starter-tokens.json` is a non-normative starting point.
 
 ## 2. Stacked charts
 

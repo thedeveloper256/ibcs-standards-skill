@@ -50,7 +50,7 @@ Choosing the appropriate visual is of prime importance for comprehension. Use ta
 
 **Audit.** Does the chart family match the analytical question and the data shape? Are the axes oriented according to UN 3.3 and UN 3.4?
 
-**See also.** UN 3.3, UN 3.4, EX 1.2, `chart-and-table-catalog.md`.
+**See also.** UN 3.3, UN 3.4, EX 1.2, `../chart-and-table-catalog.md`.
 
 **Source.** p. 96–115.
 
@@ -100,7 +100,7 @@ Use these row types:
 
 **Audit.** Does the table type match the analytical purpose? Are column/row types visually recognizable and consistently aligned?
 
-**See also.** EX 1.1, ST 5.2, `chart-and-table-catalog.md`.
+**See also.** EX 1.1, ST 5.2, `../chart-and-table-catalog.md`.
 
 **Source.** p. 115–135.
 
@@ -114,11 +114,11 @@ Inappropriate charts make it hard to perceive the key message. Replace them with
 
 **Why.** Pie and ring charts are circular divisions of a total into sectors. They allow only one-dimensional analyses, make precise comparison hard, and seldom reveal an interesting insight. Bars and stacked columns compare proportions more clearly.
 
-**Apply.** Use sorted bars for part-to-whole comparisons, or stacked columns for composition over time. A pie may be retained only for the point-positioned map exception described below, with two or three values.
+**Apply.** Use sorted bars for part-to-whole comparisons, or stacked columns for composition over time. Keep a pie to two or three values as a general recommendation, not a hard limit. The source states: “However, some useful applications for pie charts exist, for example when market sizes and/or market shares for one period need to be allocated to certain regions on a map… It is recommended not to display more than two or three values per pie chart. As opposed to column or bar charts, pie charts can be positioned on a specific point on a map.” (p. 136)
 
-**Exceptions / limits.** A pie chart can be useful when market sizes or shares for one period must be allocated to regions on a map, because a pie can be positioned at a specific point. This is an exception to EX 2.1 and must not be generalized to ordinary pie dashboards.
+**Exceptions / limits.** A pie chart can be useful when market sizes and/or shares for one period must be allocated to regions on a map, because a pie can be positioned at a specific point. This is an example of a useful pie application, not an exclusive exception; the general recommendation to prefer bars still applies to ordinary pie dashboards.
 
-**Audit.** Is the pie or ring chart the best available comparison? If retained, is it a point-positioned map exception with at most two or three values?
+**Audit.** Is the pie or ring chart the best available comparison? If retained, is it a point-positioned map application or another justified use, with few values (two or three as a general recommendation)?
 
 **See also.** CH 3.3, EX 1.1.
 
@@ -136,7 +136,7 @@ Inappropriate charts make it hard to perceive the key message. Replace them with
 
 **Audit.** Is the gauge necessary for real-time monitoring with a clear target and semantic deviation? If not, replace it.
 
-**See also.** EX 2.5, `semantic-notation.md`.
+**See also.** EX 2.5, `../semantic-notation.md`.
 
 **Source.** p. 136–137.
 

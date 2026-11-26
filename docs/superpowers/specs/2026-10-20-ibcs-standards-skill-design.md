@@ -9,6 +9,10 @@
 
 ---
 
+> **Implementation status (2026-11-26).** This file is retained as the original design spec. The skill package has since been implemented, and later notes in this file reconcile specific differences between the original design and the shipped package. The original status text above remains for history; it is not the current project status.
+
+---
+
 ## 1. Summary
 
 Build one agent skill that acts as a **closed-book working substitute** for the IBCS Standards v2.0. An agent with only this skill folder must be able to:
@@ -176,6 +180,8 @@ name: IBCS Standards
 description: Use when designing, reviewing, fixing, or explaining business reports, presentations, dashboards, charts, tables, KPI pages, variance analyses, or scenario comparisons; when someone mentions IBCS, ISO 24896, SUCCESS, semantic notation, solid/outlined/hatched scenarios, variance colors, small multiples, or asks whether a visual is clear, honest, or decision-ready; or when choosing chart/table types for business data. Covers notation and composition, with implementation guidance for Python, Power BI, Excel, and HTML/JS.
 ```
 
+> **Implementation note (2026-11-26).** The shipped `SKILL.md` uses `name: ibcs-standards` to match the skill folder and the verifier's folder-name check. The `name: IBCS Standards` display-label example above is historical.
+
 The description is trigger-focused, third-person, and does not summarize a workflow. It names the concrete contexts and keywords an agent or user would use.
 
 **Body sections**
@@ -245,6 +251,8 @@ percentage/percentage-point notation?
 
 **Source.** p. 49–55.
 ```
+
+> **Implementation note (2026-11-26).** Shipped `See also` fields use paths relative to the containing file, for example `../semantic-notation.md` from `references/rules/`. The verifier requires a nonempty `See also` field, numeric source pages, and `See also` rule targets that exist in the package.
 
 Quality bar:
 
@@ -419,6 +427,8 @@ Code snippets are illustrative and must be verified during evaluation. If a tool
 - hatch patterns;
 - a `$comment` stating that IBCS does not prescribe exact color codes and that organizations should keep tokens consistent.
 
+> **Implementation note (2026-11-26).** The shipped file implements a top-level `hatch` object referenced by `scenario.forecast.pattern`. It provides actionable `angle`, `spacing`, `width`, `color`, and `background` fields, and marks `angle`, `spacing`, `width`, and `background` as non-normative while `color` is source-fixed.
+
 **`page-spec-template.md`** — fill-in template matching the output contract: decision, audience, message, title lines, visual spec, encoding, text elements, checks.
 
 ### 8.14 Source and license
@@ -543,6 +553,8 @@ Assertions:
 - Present qualitative outputs and the benchmark to the user.
 - Iterate on feedback.
 
+> **Implementation note (2026-11-26).** `scripts/aggregate_benchmark.py` and `eval-viewer/generate_review.py` are external skill-creator/evaluation-workspace tools. They are intentionally not included in this clean repository, and the references above are retained as part of the original design record. They are not files in this repo.
+
 ### 11.6 Test workspace
 
 Use a temp workspace outside the skill folder:
@@ -630,20 +642,22 @@ Detailed task breakdown belongs in the implementation plan created after this sp
 
 ## 16. Acceptance checklist
 
-- [ ] All 105 sub-rules have entries with requirement, why, apply, exceptions, audit, source.
-- [ ] All 35 top-level rules have overviews.
-- [ ] Chart/table catalog covers every type named in EX 1.1 and EX 1.2.
-- [ ] Semantic notation covers scenarios, variances, measures, time, structure, markers, formats.
-- [ ] Composition playbook covers SA, ST, EX, CO with templates.
-- [ ] Five worked examples are complete.
-- [ ] Audit checklist has severity, full checks, anti-patterns, and report template.
-- [ ] Glossary covers the source's terms.
-- [ ] Completeness map has 105 rows and no gaps.
-- [ ] Four tool guides exist with limitations.
-- [ ] `SKILL.md` is under 500 lines and routes correctly.
-- [ ] CC BY-SA 4.0 attribution and license are present.
+- [x] All 105 sub-rules have entries with requirement, why, apply, exceptions, audit, source.
+- [x] All 35 top-level rules have overviews.
+- [x] Chart/table catalog covers every type named in EX 1.1 and EX 1.2.
+- [x] Semantic notation covers scenarios, variances, measures, time, structure, markers, formats.
+- [x] Composition playbook covers SA, ST, EX, CO with templates. (manual review)
+- [x] Five worked examples are complete. (manual review)
+- [x] Audit checklist has severity, full checks, anti-patterns, and report template. (manual review)
+- [x] Glossary covers the source's terms. (manual review)
+- [x] Completeness map has 105 rows and no gaps.
+- [x] Four tool guides exist with limitations.
+- [x] `SKILL.md` is under 500 lines and routes correctly.
+- [x] CC BY-SA 4.0 attribution and license are present.
 - [ ] Closed-book evals pass the assertions; no invented rules.
 - [ ] User reviews and approves the final output.
+
+> **Implementation status (2026-11-26).** Items 1–12 are checked. The verifier and the automated test suite provide evidence for items 1–4 and 9–12; they only confirm that the files for items 5–8 exist and check 16 required glossary headwords, so items 5–8 rest on manual review of the skill files. The last two items remain open: the closed-book evaluation workspace is not part of this repository, and no final user approval is recorded here. This note does not claim that every evaluation assertion passed or that the output was approved.
 
 ---
 

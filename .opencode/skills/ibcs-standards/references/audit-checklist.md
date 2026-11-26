@@ -107,7 +107,7 @@ Use this checklist to review an existing page, dashboard, report, or presentatio
 
 - [ ] **EX 1.1** — Does the chart family match the analytical question and data shape? Are horizontal axes used for time and vertical axes for structure? Are two-value-axis charts handled with the deferred-notation caveat?
 - [ ] **EX 1.2** — Does the table type match the purpose? Are column and row types recognizable, aligned, and consistently spaced? Are time/scenario/variance in columns?
-- [ ] **EX 2.1** — Are pie/ring charts replaced? If retained, is this the point-positioned map exception with two or three values?
+- [ ] **EX 2.1** — Are pie/ring charts replaced? If retained, is this a point-positioned map application or another justified use, with few values (two or three as a general recommendation, not a hard limit)?
 - [ ] **EX 2.2** — Are gauges/speedometers replaced? If retained, is this real-time monitoring with semantic current-deviation coloring, a clear target, and no better alternative?
 - [ ] **EX 2.3** — Are radar/funnel charts replaced unless they have a genuine two-dimensional/circular meaning or a proportional process shape?
 - [ ] **EX 2.4** — Are spaghetti charts replaced with small multiples unless exact height comparison requires the lines?

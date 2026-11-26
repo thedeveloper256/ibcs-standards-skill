@@ -5,7 +5,7 @@
     "previous": { "fill": "#BFBFBF", "label": "PY" },
     "plan": { "fill": "none", "stroke": "#4D4D4D", "label": "PL" },
     "budget": { "fill": "none", "stroke": "#4D4D4D", "label": "BU" },
-    "forecast": { "fill": "hatch", "stroke": "#4D4D4D", "label": "FC" }
+    "forecast": { "fill": "none", "stroke": "#4D4D4D", "pattern": "hatch", "label": "FC" }
   },
   "variance": {
     "desirable": "#00B050",
@@ -16,5 +16,16 @@
       "undesirable": "#404040",
       "neutral": "#808080"
     }
+  },
+  "hatch": {
+    "$comment": "Forecast pattern referenced by scenario.forecast.pattern. Actionable starting values; angle, spacing, width, and background are non-normative. The only source-fixed property is the stripe color corresponding to measured data (UN 3.2, p. 45: 'The color of the dark stripes corresponds to the color of measured data (e.g. dark gray).').",
+    "color": "#4D4D4D",
+    "background": "#FFFFFF",
+    "angle": 45,
+    "spacing": 6,
+    "width": 1.2,
+    "units": { "angle": "deg", "spacing": "px", "width": "px" },
+    "nonNormative": ["angle", "spacing", "width", "background"],
+    "sourceFixed": ["color"]
   }
 }

@@ -3,20 +3,30 @@
 param(
     [string]$Target = ".opencode/skills/ibcs-standards",
     [switch]$Global,
-    [switch]$Force
+    [switch]$Force,
+    [string]$Ref = $(if ($env:IBCS_SKILL_REF) { $env:IBCS_SKILL_REF } else { "main" })
 )
 
 $ErrorActionPreference = "Stop"
 $repo = "thedeveloper256/ibcs-standards-skill"
-$archive = Join-Path $env:TEMP "ibcs-standards-skill.zip"
 $tempRoot = Join-Path $env:TEMP ("ibcs-standards-skill-" + [guid]::NewGuid().ToString("N"))
+$archive = Join-Path $tempRoot "ibcs-standards-skill.zip"
+
+if (-not $Ref) {
+    throw "The -Ref value (or IBCS_SKILL_REF) cannot be empty."
+}
+if ($Ref -cnotmatch '^[A-Za-z0-9._/-]+\z' -or $Ref.Contains('..')) {
+    throw "Invalid ref '$Ref'. Use a branch, tag, or commit SHA (letters, digits, '.', '_', '/', '-'; no '..')."
+}
 
 if ($Global) {
     $Target = Join-Path $HOME ".config/opencode/skills/ibcs-standards"
 }
 
+New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
+
 try {
-    Invoke-WebRequest -Uri "https://github.com/$repo/archive/refs/heads/main.zip" -OutFile $archive
+    Invoke-WebRequest -Uri "https://github.com/$repo/archive/$Ref.zip" -OutFile $archive
     Expand-Archive -Path $archive -DestinationPath $tempRoot -Force
 
     $sourceRoot = Get-ChildItem $tempRoot -Directory | Select-Object -First 1
@@ -45,6 +55,5 @@ try {
     Write-Host "Installed the IBCS skill to $Target"
 }
 finally {
-    if (Test-Path $archive) { Remove-Item $archive -Force }
     if (Test-Path $tempRoot) { Remove-Item $tempRoot -Recurse -Force }
 }

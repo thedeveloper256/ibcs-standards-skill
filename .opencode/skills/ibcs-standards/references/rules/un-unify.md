@@ -158,7 +158,7 @@ Data can be viewed from perspectives called dimensions: measures, scenarios, tim
 
 **Audit.** Do the fills and abbreviations match the scenario type?
 
-**See also.** UN 4.1, `semantic-notation.md`.
+**See also.** UN 4.1, `../semantic-notation.md`.
 
 **Source.** p. 42–46.
 
@@ -214,7 +214,7 @@ For relative variances, use `ΔPL%` for `(AC-PL)/PL*100` or `(FC-PL)/PL*100`, an
 
 **Audit.** Are variances labeled with the correct sign, reference, and percentage/percentage-point notation? Are colors and fills semantically correct?
 
-**See also.** UN 3.1, UN 3.2, `semantic-notation.md`.
+**See also.** UN 3.1, UN 3.2, `../semantic-notation.md`.
 
 **Source.** p. 49–55.
 
@@ -314,6 +314,6 @@ ISO 24896 defines requirements for markers that support the understanding of dif
 
 **Audit.** Are outliers marked consistently and clearly separated from the visible scale?
 
-**See also.** CH 4.4, `semantic-notation.md`.
+**See also.** CH 4.4, `../semantic-notation.md`.
 
 **Source.** p. 67.

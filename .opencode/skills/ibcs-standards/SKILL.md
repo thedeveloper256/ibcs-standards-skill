@@ -230,7 +230,7 @@ Order by severity, then by impact on the decision. Do not dump all 105 rules; fi
 | Do I need exact values or lookup? | Table | Time/scenario/variance in columns |
 | Many categories, need exhaustiveness? | Bar chart + remainder | “Rest of…” separated by a wider gap |
 
-If the visual is a pie, ring, gauge, radar, funnel, spaghetti, or traffic light, check the replacement rules before using it. Each has a narrow exception; see `references/rules/ex-express.md`.
+If the visual is a pie, ring, gauge, radar, funnel, spaghetti, or traffic light, check the relevant replacement guidance before using it; see `references/rules/ex-express.md`. Some replacements have documented limits or useful applications; do not assume a general exception.
 
 ## Reference router
 

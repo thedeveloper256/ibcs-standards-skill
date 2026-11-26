@@ -136,9 +136,9 @@ Graphical representations are misleading if the visual impression for the observ
 
 **Why.** A colored region implies that the entire area shares the value, and larger regions dominate the visual impression even when they are not more important. For non-area data this misleads.
 
-**Apply.** Replace the map with a bar chart, a table, or another suitable chart unless there is a genuine geospatial need. If a map is necessary, position columns or bars of identical scale at the relevant locations, or use point-positioned pie charts for a few locations, as allowed by the exception to EX 2.1.
+**Apply.** Replace the map with a bar chart, a table, or another suitable chart unless there is a genuine geospatial need. If a map is necessary, position columns or bars of identical scale at the relevant locations, or use point-positioned pie charts for a few locations, an example of a useful pie application under EX 2.1.
 
-**Exceptions / limits.** Colored areas are appropriate for area-related measures. Point-positioned pie charts are a narrow exception for a few locations; they do not make colored area maps acceptable for non-area data.
+**Exceptions / limits.** Colored areas are appropriate for area-related measures. Point-positioned pie charts are an example of a useful pie application; they do not make colored area maps acceptable for non-area data.
 
 **Audit.** Does the map color encode an area-related measure? If not, is there a genuine geospatial need, and is the encoding point- or symbol-based?
 
@@ -238,11 +238,11 @@ For longer time series, currency and inflationary effects can bias the visual im
 
 **Requirement.** Make inflation effects transparent when they could distort the interpretation of a time series.
 
-**Why.** Nominal growth can hide a decline in real terms. Without an adjustment, readers may attribute price-driven growth to volume or performance.
+**Why.** Nominal growth can hide a decline in real terms. Without an adjustment, readers may attribute price-driven growth to volume or performance. “Making inflation effects transparent helps avoid misinterpretations of time series visualizations.” (p. 74)
 
-**Apply.** Show the nominal and inflation-adjusted series, or annotate the adjustment clearly. State the price index and base period. Use consistent notation for the adjusted series.
+**Apply.** Show the nominal and inflation-adjusted series, or annotate the adjustment clearly.
 
-**Exceptions / limits.** Short time series or periods with negligible inflation may not need an adjustment; state that choice if it could affect interpretation.
+**Exceptions / limits.** None stated in v2.0.
 
 **Audit.** Does the page show or explain the inflation impact where it matters?
 
@@ -254,11 +254,11 @@ For longer time series, currency and inflationary effects can bias the visual im
 
 **Requirement.** Make currency effects transparent when they could distort the interpretation of a time series.
 
-**Why.** Exchange-rate movements can create or hide growth in reported currency, especially in international reporting.
+**Why.** Exchange-rate movements can create or hide growth in reported currency, especially in international reporting. “Similar to inflation effects, the adjustment of currency effects can help to avoid misinterpretations.” (p. 75)
 
-**Apply.** Show the reported-currency and constant-currency series, or annotate the adjustment clearly. State the exchange-rate basis and the conversion method. Keep the adjustment consistent across the page.
+**Apply.** Show the reported-currency and constant-currency series, or annotate the adjustment clearly.
 
-**Exceptions / limits.** Reports entirely in one currency with no material exchange-rate exposure may not need an adjustment; state that choice if it could affect interpretation.
+**Exceptions / limits.** None stated in v2.0.
 
 **Audit.** Does the page show or explain the currency impact where it matters?
 

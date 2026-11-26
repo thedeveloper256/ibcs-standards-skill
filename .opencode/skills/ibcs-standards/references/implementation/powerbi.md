@@ -126,13 +126,21 @@ IF(
     FORMAT([ΔPL%], "+0.0%;-0.0%;0.0%")
 )
 
+// Blue is reserved for an explicitly neutral impact. Blank measures return blank;
+// a nonblank zero has no impact sign and falls back to the solid scenario gray.
+// That zero-color choice is a local rendering convention, not an IBCS rule.
 Variance Color =
 SWITCH(
     TRUE(),
+    ISBLANK([ΔPL]), BLANK(),
     [ΔPL] > 0, "#00B050",
     [ΔPL] < 0, "#C00000",
-    "#0070C0"
+    [ΔPL] = 0, "#4D4D4D",
+    BLANK()
 )
+
+// Use blue only for a measure explicitly classified as neutral or ambiguous.
+Neutral Color = "#0070C0"
 ```
 
 For a cost measure, flip the impact before coloring:
@@ -142,9 +150,11 @@ Cost Impact = -1 * [ΔPL]
 Cost Color =
 SWITCH(
     TRUE(),
+    ISBLANK([Cost Impact]), BLANK(),
     [Cost Impact] > 0, "#00B050",
     [Cost Impact] < 0, "#C00000",
-    "#0070C0"
+    [Cost Impact] = 0, "#4D4D4D",
+    BLANK()
 )
 ```
 

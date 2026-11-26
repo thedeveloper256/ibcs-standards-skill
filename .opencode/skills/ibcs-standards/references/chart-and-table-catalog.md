@@ -39,7 +39,7 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** One series, a modest number of periods, and the absolute level or change is the message.
 - **Avoid when:** There are many periods and the pattern matters more than individual values (use a line chart); the measure is a relative variance (use a horizontal pin).
 - **Variants:** Negative columns; indexed values; annotated extrema.
-- **Source:** p. 99–100.
+- **Source:** EX 1.1, p. 99–100.
 
 ### Stacked column
 
@@ -48,7 +48,7 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** Multiple series, all values have the same sign, and the total and its composition both matter.
 - **Avoid when:** Values have mixed signs; there are too many series or their values vary too much (more than five series works only with little variation); precise comparison of small segments is needed.
 - **Variants:** 100% stacked columns for shares; stacked columns with an outline/hatch for plan/forecast upper segments.
-- **Source:** p. 100–101.
+- **Source:** EX 1.1, p. 100–101.
 
 ### Grouped column
 
@@ -57,16 +57,16 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** The comparison of two scenarios at each period is the message.
 - **Avoid when:** More than two or three scenarios would make the overlap unreadable; a variance tier would communicate the difference better.
 - **Variants:** Primary column with reference triangles instead of two columns; grouped columns plus a variance tier.
-- **Source:** p. 101–102.
+- **Source:** EX 1.1, p. 101–102.
 
 ### Horizontal pin
 
 - **Purpose:** Show relative variances over time.
-- **Anatomy:** Horizontal category axis; one very thin pin per period; pin length = relative variance; pin color green/red by impact; pin head filled to show the primary scenario; labels above positive pins, below negative pins; pin in the foreground.
+- **Anatomy:** Horizontal category axis; one very thin pin per period; pin length = relative variance; pin color green/red/blue by impact (UN 4.1, p. 54), where blue marks a neutral or ambiguous impact; pin head filled to show the primary scenario; labels above positive pins, below negative pins; pin in the foreground.
 - **Use when:** The message is the relative variance (`ΔPL%`, `ΔPY%`) and a full column would overemphasize the magnitude.
 - **Avoid when:** The absolute variance is the message (use variance columns); the denominator is negative or meaningless (use `N/A`).
 - **Variants:** Pins with reference axis outline; pins with annotation references.
-- **Source:** p. 102–103.
+- **Source:** EX 1.1, p. 102–103.
 
 ### Growth waterfall
 
@@ -75,7 +75,7 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** The bridge from one stock level to another is the message (for example, headcount or accounts receivable).
 - **Avoid when:** The measure is a flow (use a variance waterfall); the contributions are not additive or not known.
 - **Variants:** More than two base/total points; detailed contribution grouping.
-- **Source:** p. 103–104.
+- **Source:** EX 1.1, p. 103–104.
 
 ### Variance waterfall (horizontal)
 
@@ -84,7 +84,7 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** The bridge from plan to actual, previous year to actual, or one period to another is the message.
 - **Avoid when:** The measure is a stock (use a growth waterfall); the contributions are not additive.
 - **Variants:** Plan-to-actual bridge; previous-year-to-actual bridge; period-to-period bridge.
-- **Source:** p. 104.
+- **Source:** EX 1.1, p. 104.
 
 ### Line chart
 
@@ -93,13 +93,13 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** The pattern matters, the series has many points, or multiple series need to show positive and negative values.
 - **Avoid when:** There are only a few values (a line implies a continuum); more than three or four lines intersect (use small multiples); the data are stacked (use an area chart, but v2.0 has no specific area notation).
 - **Variants:** Selective labels; indexed lines; multiple lines with semantic colors; line-plus-column overlays.
-- **Source:** p. 105–106.
+- **Source:** EX 1.1, p. 105–106.
 
 ### Other horizontal charts
 
 - **Area chart:** A filled chart for stacked data or continuous accumulation. V2.0 has **no specific notation concept**; derive it from column and line notation and state the derivation.
 - **Boxplot (range chart):** Shows a distribution or range. V2.0 has **no specific notation concept**; derive it from column notation.
-- **Source:** p. 106.
+- **Source:** EX 1.1, p. 106.
 
 ## 3. Vertical charts (structure analyses)
 
@@ -110,7 +110,7 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** The comparison across countries, products, divisions, or other structure categories is the message.
 - **Avoid when:** Time is the main dimension (use a horizontal chart); there are too many categories to read (use a remainder bar).
 - **Variants:** Sorted bars; bars with highlighting; bars with remainder.
-- **Source:** p. 107–108.
+- **Source:** EX 1.1, p. 107–108.
 
 ### Stacked bar
 
@@ -119,7 +119,7 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** Multiple series, all values have the same sign, and composition matters.
 - **Avoid when:** Mixed signs; too many series; values vary too much.
 - **Variants:** 100% stacked bars; stacked bars with plan/forecast notation.
-- **Source:** p. 108–109.
+- **Source:** EX 1.1, p. 108–109.
 
 ### Grouped bar
 
@@ -128,16 +128,16 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** The category-level scenario comparison is the message.
 - **Avoid when:** More than two or three scenarios would be unreadable; a variance pin tier would be clearer.
 - **Variants:** Primary bar with reference triangles; grouped bars plus a variance tier.
-- **Source:** p. 109–110.
+- **Source:** EX 1.1, p. 109–110.
 
 ### Vertical pin
 
 - **Purpose:** Show relative variances by structure category.
-- **Anatomy:** Vertical category axis; one very thin bar per category; pin length = relative variance; color green/red by impact; pin head filled to show the primary scenario; labels to the right of positive pins, left of negative pins; pin in the foreground.
+- **Anatomy:** Vertical category axis; one very thin bar per category; pin length = relative variance; color green/red/blue by impact (UN 4.1, p. 54), where blue marks a neutral or ambiguous impact; pin head filled to show the primary scenario; labels to the right of positive pins, left of negative pins; pin in the foreground.
 - **Use when:** The relative variance by category is the message.
 - **Avoid when:** The absolute variance is the message (use bars); the denominator is negative or meaningless (use `N/A`).
 - **Variants:** Pins with reference axis outline; pins with annotation references.
-- **Source:** p. 110–111.
+- **Source:** EX 1.1, p. 110–111.
 
 ### Calculation waterfall
 
@@ -146,7 +146,7 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** A P&L, cost build-up, or other calculation scheme is the message.
 - **Avoid when:** The relationship is not additive; a table alone would be clearer for exact lookup.
 - **Variants:** P&L waterfall; cost waterfall; multi-subtotal calculation.
-- **Source:** p. 111–112.
+- **Source:** EX 1.1, p. 111–112.
 
 ### Variance waterfall (vertical)
 
@@ -155,7 +155,7 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** The category contributions to a total variance are the message.
 - **Avoid when:** The measure is a stock (use a growth waterfall); contributions are not additive.
 - **Variants:** Plan-to-actual structure bridge; previous-year-to-actual structure bridge.
-- **Source:** p. 112.
+- **Source:** EX 1.1, p. 112.
 
 ### Remainder bar
 
@@ -164,13 +164,13 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** Many structure categories and the smallest ones are not individually important.
 - **Avoid when:** Every category matters or the remainder would hide a material item.
 - **Variants:** Remainder row/column in a table.
-- **Source:** p. 113.
+- **Source:** EX 1.1, p. 113.
 
 ### Other vertical charts
 
 - **Vertical boxplot (range chart):** V2.0 has **no specific notation concept**; derive it from standard bar notation.
 - **Lines and areas in vertical charts:** Avoid them; they imply a continuum that structure analyses do not have.
-- **Source:** p. 113.
+- **Source:** EX 1.1, p. 113.
 
 ## 4. Charts with two value axes
 
@@ -181,7 +181,7 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** Correlation, clustering, or outlier position is the message.
 - **Avoid when:** One-dimensional comparison would answer the question; exact values are needed (use a table).
 - **Variants:** Quadrant lines; trend line; labeled clusters.
-- **Source:** p. 113–114.
+- **Source:** EX 1.1, p. 113–114.
 
 ### Bubble chart (portfolio chart)
 
@@ -190,24 +190,26 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - **Use when:** Portfolio position and relative size are the message.
 - **Avoid when:** The third measure is better compared with bars; bubble areas are not proportional; too many overlapping bubbles.
 - **Variants:** Bubble pie chart; quadrant portfolio.
-- **Source:** p. 114.
+- **Source:** EX 1.1, p. 114.
 
 ### Other two-value-axis charts
 
 - **Status:** V2.0 has **no specific notation rules** for charts with two value axes. Derive the notation from columns, bars, and lines.
 - **Examples:** Continuous horizontal timeline; columns or bars of variable width.
-- **Source:** p. 114–115.
+- **Source:** EX 1.1, p. 114–115.
 
 ## 5. Table taxonomy
 
 ### Table types
 
-| Type | Purpose | Structure |
-|---|---|---|
-| **Time series table** | Time-series analysis | Time columns + measure rows or structure rows. |
-| **Variance table** | Scenario analysis | Scenario columns + variance columns + measure rows or structure rows. |
-| **Cross table** | Structure analysis | Structure columns + structure rows. |
-| **Combined table** | Multiple analyses | More than one column type and/or row type, side by side or nested. |
+| Type | Purpose | Structure | Source |
+|---|---|---|---|
+| **Time series table** | Time-series analysis | Time columns + measure rows or structure rows. | EX 1.2, p. 115–135. |
+| **Variance table** | Scenario analysis | Scenario columns + variance columns + measure rows or structure rows. | EX 1.2, p. 115–135. |
+| **Cross table** | Structure analysis | Structure columns + structure rows. | EX 1.2, p. 115–135. |
+| **Combined table** | Multiple analyses | More than one column type and/or row type, side by side or nested. | EX 1.2, p. 115–135. |
+
+**Source:** EX 1.2, p. 115–135.
 
 ### Column types
 
@@ -226,6 +228,8 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 | **Hierarchical** | Multiple levels | Wider gaps; parent columns right of children. |
 | **Nested** | One type repeats within another | Wider gaps between groups. |
 
+**Source:** EX 1.2, p. 115–135.
+
 ### Row types
 
 | Row type | Content | Design |
@@ -240,6 +244,8 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 | **Hierarchical** | Multiple levels | Parent rows below children; wider gaps. |
 | **Nested** | One type repeats within another | Wider gaps between groups. |
 
+**Source:** EX 1.2, p. 115–135.
+
 ### Layout rules
 
 - Use identical widths for columns of the same type, independent of header text length.
@@ -252,6 +258,8 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 - Place parent columns to the right of child columns and parent rows below child rows.
 - Place “of which” columns/rows adjacent to the aggregate, visually subordinate, and not totalling to it.
 - Exclude remainder categories from averaging, ranking, and selecting.
+
+**Source:** EX 1.2, p. 115–135.
 
 ## 6. Table vs chart
 
@@ -266,6 +274,8 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 | Prove a specific numeric claim | Yes, with the relevant cells | A chart can show the pattern, but not the precision |
 
 Tables have high information density, are clear and honest, and do not compete with charts. Charts are inherently selective and are used to convey a message. A chart conveying a key message cannot be replaced by a table; a table needed for lookup should not be replaced by a chart with dense labels.
+
+**Source:** EX 1.1, p. 96–115; EX 1.2, p. 115–135.
 
 ## 7. Deferred and derived notation
 

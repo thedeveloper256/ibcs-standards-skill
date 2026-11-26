@@ -100,7 +100,7 @@ Use the review workflow when auditing an existing page:
 5. Clutter pass (minor).
 6. Report findings with severity, rule ID, evidence, and fix.
 
-`SKILL.md` contains the detailed workflows and the reference router. `completeness-map.md` shows where every rule is covered.
+`../SKILL.md` contains the detailed workflows and the reference router. `completeness-map.md` shows where every rule is covered.
 
 ## Source map
 
