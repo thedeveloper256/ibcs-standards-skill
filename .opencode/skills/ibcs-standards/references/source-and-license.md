@@ -89,3 +89,6 @@ The verification harness is a **project-level** tool. It lives at `scripts/verif
 |---|---|---|
 | 2026-10-20 | 1.0 | Initial closed-book skill: framework, glossary, 105 rule entries, semantic notation, chart/table catalog, composition playbook, five worked examples, audit checklist, completeness map, four implementation guides, templates, license, and verification harness. |
 | 2026-10-20 | 1.1 | Closed-book evaluation refactor: valid-ID range table, mandatory source-page citations, no-invented-quantification rule, shared-legend reminder; consistency fixes for zero-baseline guidance, title conjunction, cross tables, variance fill/hue, Example 1 timing, Example 2 arithmetic/table, Example 5 North-level bridge, Python geometry/N/A, and Power BI denominator guard; 20-rule spot check and four fresh-context reviews. |
+| 2026-12-10 | 1.2 | Rule wording fixes in SI 1.2, ST 1.1, CH 2.2, UN 2.3, UN 2.5, and the pin-naming note; tool guide corrections (matplotlib 3.11 `hatchcolor` and `hatch_linewidth`, no native Excel small multiples, Power BI `valueAxis`). |
+
+Git release tags and the demo and social media versions (v1.0.x) are separate from these skill-content versions.

@@ -49,7 +49,7 @@ These are the highest-cost rules. Exceptions are limited to those stated in v2.0
 | 9 | For time-series and variance tables, put time, scenarios, and variances in columns; put measures and structure categories in rows. For cross tables, structures may appear in both columns and rows. | UN 3.3, EX 1.2 | One-dimensional lists without row headers are not tables. Combined tables may nest column/row types. |
 | 10 | Page titles have three lines: who (reporting unit), what (measure), when (time/scenario/variance). Titles describe; they do not evaluate. | UN 2.2 | Screen layouts may combine lines with a pipe; the exact position may vary by organization but must be consistent. |
 | 11 | The key message comes first, in a complete sentence, and is visually highlighted. | SA 3.2, SA 4.3 | In presentations with negative, unexpected, or unpleasant messages, or in cultural contexts where directness is impolite, build context first — but do not bury the message. Written reports/dashboards still lead with the message. |
-| 12 | Remove decoration. Use color, weight, and emphasis only for analytical meaning. | SI 1–2 | A light fill may group content if it stays away from text; decorative backgrounds, frames, shadows, and 3D are not allowed. |
+| 12 | Remove decoration. Use color, weight, and emphasis only for analytical meaning. | SI 1–2 | None stated in SI 1.2; EX 1.2 separately allows a light gray fill for totals/results rows where helpful (pp. 121, 125, 128). Decorative backgrounds, frames, shadows, and 3D are not allowed. |
 
 ### Rule ID validity
 

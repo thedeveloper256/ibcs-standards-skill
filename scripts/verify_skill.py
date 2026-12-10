@@ -122,6 +122,16 @@ EX_2_1_FORBIDDEN = [
 TOOL_GUIDES = ["python.md", "powerbi.md", "excel.md", "html-js.md"]
 
 PAGE_PATTERN = r"p\.\s*(\d+)(?:\s*[–-]\s*(\d+))?"
+# Source PDF chapter page ranges (inclusive), keyed by rule-ID prefix.
+CHAPTER_PAGES = {
+    "SI": (16, 23),
+    "UN": (24, 67),
+    "CH": (68, 77),
+    "SA": (78, 86),
+    "ST": (87, 95),
+    "EX": (96, 142),
+    "CO": (143, 156),
+}
 PIN_PHRASE = "green/red/blue by impact (UN 4.1, p. 54)"
 FENCED_BLOCK = re.compile(
     r"^[ \t]*(?P<fence>`{3,}|~{3,})[^\n]*\n.*?"
@@ -156,6 +166,28 @@ def page_citation(text: str) -> str | None:
     if match.group(2):
         return f"p. {match.group(1)}-{match.group(2)}"
     return f"p. {match.group(1)}"
+
+
+def page_span(text: str) -> tuple[int, int] | None:
+    match = re.search(PAGE_PATTERN, text)
+    if not match:
+        return None
+    start = int(match.group(1))
+    end = int(match.group(2)) if match.group(2) else start
+    return start, end
+
+
+def check_page_range(label: str, page: str, span: tuple[int, int], prefix: str) -> None:
+    start, end = span
+    if start > end:
+        fail(f"{label} {page} is reversed: start {start} is after end {end}")
+        return
+    low, high = CHAPTER_PAGES[prefix]
+    if start < low or end > high:
+        fail(
+            f"{label} {page} is outside {prefix} chapter pages "
+            f"{low}-{high}"
+        )
 
 
 def strip_fenced_blocks(text: str) -> str:
@@ -222,6 +254,18 @@ def glossary_headword_keys(text: str) -> set[str]:
     return keys
 
 
+def report() -> int:
+    for note in notes:
+        print(f"NOTE: {note}")
+    if failures:
+        print("\nFAILURES:")
+        for item in failures:
+            print(f"- {item}")
+        return 1
+    print("\nPASS: skill package meets structural checks.")
+    return 0
+
+
 def main() -> int:
     global SKILL
 
@@ -231,15 +275,33 @@ def main() -> int:
         "--skill-dir",
         help="Path to the skill directory; auto-detects .opencode, .claude, .agents, or skills/",
     )
+    parser.add_argument(
+        "--spec",
+        help=f"Path to the design spec (default: {SPEC.relative_to(ROOT).as_posix()})",
+    )
     args = parser.parse_args()
     SKILL = discover_skill(args.skill_dir)
+    spec_path = SPEC
+    if args.spec:
+        spec_path = Path(args.spec).expanduser()
+        if not spec_path.is_absolute():
+            spec_path = (Path.cwd() / spec_path).resolve()
 
-    if not SPEC.exists():
-        fail(f"missing spec: {SPEC}")
+    if not spec_path.exists():
+        fail(f"missing spec: {spec_path}")
         expected: dict[str, str] = {}
     else:
-        spec = SPEC.read_text(encoding="utf-8")
-        appendix = spec.split("## Appendix A", 1)[1].split("## Appendix B", 1)[0]
+        spec = spec_path.read_text(encoding="utf-8")
+        start = re.search(r"^## Appendix A\b.*$", spec, re.M)
+        end = re.search(r"^## Appendix B\b", spec, re.M)
+        if start is None or end is None or end.start() < start.end():
+            missing_heading = "Appendix A" if start is None else "Appendix B"
+            fail(
+                f"spec {spec_path} is missing the '## {missing_heading}' "
+                "heading (or Appendix B does not follow Appendix A)"
+            )
+            return report()
+        appendix = spec[start.end():end.start()]
         inventory = re.findall(r"^- ((?:SI|UN|CH|SA|ST|EX|CO) \d+\.\d+) (.+)$", appendix, re.M)
         expected = dict(inventory)
         if len(expected) != 105:
@@ -288,6 +350,8 @@ def main() -> int:
                     f"{rule_id} source page missing numeric citation: "
                     f"{source_value!r}"
                 )
+            else:
+                check_page_range(f"{rule_id} source", page, page_span(source_value), prefix)
             rule_pages[rule_id] = page
 
             if rule_id in {"CH 5.1", "CH 5.2"}:
@@ -351,6 +415,19 @@ def main() -> int:
             for rule_id, title, _, source in rows:
                 title = title.strip()
                 page = page_citation(source)
+                span = page_span(source)
+                if span is not None and page is not None:
+                    check_page_range(
+                        f"{rule_id} completeness map source",
+                        page,
+                        span,
+                        rule_id.split()[0],
+                    )
+                elif rule_id not in rule_pages:
+                    fail(
+                        f"{rule_id} completeness map source page missing "
+                        f"numeric citation: {source.strip()!r}"
+                    )
                 if rule_id in expected and title != expected[rule_id]:
                     fail(
                         f"{rule_id} completeness map title {title!r} does not "
@@ -643,15 +720,7 @@ def main() -> int:
     for rel in REQUIRED_FILES:
         missing(SKILL / rel, args.allow_missing)
 
-    for note in notes:
-        print(f"NOTE: {note}")
-    if failures:
-        print("\nFAILURES:")
-        for item in failures:
-            print(f"- {item}")
-        return 1
-    print("\nPASS: skill package meets structural checks.")
-    return 0
+    return report()
 
 
 if __name__ == "__main__":

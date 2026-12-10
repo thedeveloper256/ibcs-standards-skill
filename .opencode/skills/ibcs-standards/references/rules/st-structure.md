@@ -16,7 +16,7 @@ Listings and groupings used to organize content in charts, tables, and texts sho
 
 **Why.** A group of unlike items breaks the reader's expectation and makes the grouping harder to perceive.
 
-**Apply.** Group like with like: flags with flags, products with products, countries with countries. Do not mix categories of different kinds in one list unless the mixture itself is the point and is explained.
+**Apply.** Group like with like: flags with flags, products with products, countries with countries. Do not mix categories of different kinds in one list.
 
 **Exceptions / limits.** None stated in v2.0.
 

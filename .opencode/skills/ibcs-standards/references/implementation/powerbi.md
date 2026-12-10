@@ -85,15 +85,45 @@ Theme JSON can set data colors and some visual defaults, but it cannot create pa
     "#808080"
   ],
   "visualStyles": {
-    "*": {
+    "clusteredColumnChart": {
       "*": {
-        "yAxis": [
+        "valueAxis": [
           {
             "show": true,
             "start": 0
           }
         ],
-        "xAxis": [
+        "categoryAxis": [
+          {
+            "show": true
+          }
+        ]
+      }
+    },
+    "clusteredBarChart": {
+      "*": {
+        "valueAxis": [
+          {
+            "show": true,
+            "start": 0
+          }
+        ],
+        "categoryAxis": [
+          {
+            "show": true
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "valueAxis": [
+          {
+            "show": true,
+            "start": 0
+          }
+        ],
+        "categoryAxis": [
           {
             "show": true
           }
@@ -104,7 +134,7 @@ Theme JSON can set data colors and some visual defaults, but it cannot create pa
 }
 ```
 
-Validate the schema in the current Power BI version. Theme keys are not a stable public contract across every visual.
+Validate the schema in the current Power BI version. Theme keys are not a stable public contract across every visual. Power BI silently ignores unknown card names (and wrong property names), so confirm in Power BI Desktop that the zero baseline and axis visibility are applied to each visual type.
 
 ### DAX measures
 

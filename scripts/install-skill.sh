@@ -38,6 +38,17 @@ if [ "$GLOBAL" -eq 1 ]; then
   TARGET="$HOME/.config/opencode/skills/ibcs-standards"
 fi
 
+# --force deletes the target, so only a folder named exactly ibcs-standards may be used.
+target_trimmed="$TARGET"
+while [ "${target_trimmed%[/\\]}" != "$target_trimmed" ]; do
+  target_trimmed="${target_trimmed%[/\\]}"
+done
+target_leaf="${target_trimmed##*[/\\]}"
+if [ "$target_leaf" != "ibcs-standards" ]; then
+  echo "Target folder must be named ibcs-standards" >&2
+  exit 2
+fi
+
 TMP="$(mktemp -d)"
 cleanup() {
   rm -rf "$TMP"

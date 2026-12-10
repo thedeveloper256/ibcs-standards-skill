@@ -1,7 +1,7 @@
 # IBCS Standards Skill — Design Spec
 
 **Date:** 2026-10-20  
-**Status:** Draft for user review  
+**Status:** Historical design spec (implemented; see BENCHMARK.md and the changelog)  
 **Artifact:** `.opencode/skills/ibcs-standards/`  
 **Portability:** The artifact is plain Markdown with a standard `SKILL.md` entry point. `.opencode` is the canonical in-repo path, but the folder can be installed in any harness's skills directory.  
 **Skill ID:** `ibcs-standards`  

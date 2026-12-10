@@ -84,7 +84,7 @@ Text elements describe visuals for better comprehension. ISO 24896 defines requi
 
 **Why.** Standard positions reduce eye movement and speed comprehension.
 
-**Apply.** For single column/bar charts, put the legend in the title. For stacked columns, place legends to the left of the leftmost column or the right of the rightmost column. For stacked bars, center legends above the top bar or below the bottom bar. For line charts, place legends at the line end or close to the line. For charts with two value axes, use external legends next to symbols or integrate them near typical points/bubbles. Put data labels above or below columns, right or left of bars, and outside variance columns/bars in the direction of change. Use leader lines if a label cannot sit next to its component.
+**Apply.** For single column/bar charts, put the legend in the title. For stacked columns, place legends to the left of the leftmost column or the right of the rightmost column. For stacked bars, center legends above the top bar (p. 34). For line charts, place legends at the line end or close to the line. For charts with two value axes, use external legends next to symbols or integrate them near typical points/bubbles. Put data labels above or below columns, right or left of bars, and outside variance columns/bars in the direction of change. Use leader lines if a label cannot sit next to its component.
 
 **Exceptions / limits.** Assisting lines may be needed when a legend cannot be placed next to its segment.
 
@@ -118,7 +118,7 @@ Text elements describe visuals for better comprehension. ISO 24896 defines requi
 
 **Apply.** Use a consistent footnote style and position. Include footnotes in written reports, handouts, and dashboards; presentation slides that support a speaker may omit them, but written material must include them.
 
-**Exceptions / limits.** None stated in v2.0.
+**Exceptions / limits.** Presentation slides that support a speaker may omit footnotes; written material must include them (p. 39).
 
 **Audit.** Are footnotes present where needed and consistently placed at the bottom?
 
@@ -208,7 +208,7 @@ ISO 24896 defines requirements for scenario, time-series, and structure analyses
 
 For absolute variances, use `Δ` plus the subtrahend: `ΔPL` for AC-PL or FC-PL, `ΔPY` for AC-PY or FC-PY. If it is unclear whether AC or FC is compared to plan, write `AC-PL` or `FC-PL`. Put `+` on positive variances. Variance columns/bars use the same width and scale as the base columns/bars. Color desirable impacts bright green, undesirable impacts dark red, and neutral/ambiguous impacts blue. If color is unavailable, use light gray for green, dark gray for red, and medium gray for blue; for color deficiency, blue-green can replace green. Apply the scenario notation to the fill to show the minuend: solid for AC, hatched for FC, outlined if PL is the minuend. Apply the reference scenario to the axis: outline (two parallel lines) for PL/BU, solid light for PY. Put labels outside the variance components in the direction of increase/decrease.
 
-For relative variances, use `ΔPL%` for `(AC-PL)/PL*100` or `(FC-PL)/PL*100`, and `ΔPY%` for `(AC-PY)/PY*100` or `(FC-PY)/PY*100`; if ambiguous, write `(AC-PL)%` or `(FC-PL)%`. Put `+` on positive values. Display them as thin columns (vertical pins) or thin bars (horizontal pins). Color them green/red/blue by impact; use the same grayscale fallbacks. Put labels outside the pin in the direction of change. Add a head marker to show the minuend and apply the reference scenario to the axis. Use percentage points (`pp`) for the absolute variance of a ratio, e.g. AC 50% − PL 40% = +10 pp. Use `N/A` when a relative variance cannot be interpreted, such as a positive value compared to a negative denominator.
+For relative variances, use `ΔPL%` for `(AC-PL)/PL*100` or `(FC-PL)/PL*100`, and `ΔPY%` for `(AC-PY)/PY*100` or `(FC-PY)/PY*100`; if ambiguous, write `(AC-PL)%` or `(FC-PL)%`. Put `+` on positive values. Display them as thin columns (vertical pins) or thin bars (horizontal pins). Naming note: this rule names pins by the orientation of the thin bar, whereas the EX 1.1 chart names (pp. 102, 110) name them by chart axis; the skill's own chart names follow the axis scheme (see section 5.2 of the semantic notation file). Color them green/red/blue by impact; use the same grayscale fallbacks. Put labels outside the pin in the direction of change. Add a head marker to show the minuend and apply the reference scenario to the axis. Use percentage points (`pp`) for the absolute variance of a ratio, e.g. AC 50% − PL 40% = +10 pp. Use `N/A` when a relative variance cannot be interpreted, such as a positive value compared to a negative denominator.
 
 **Exceptions / limits.** IBCS does not prescribe exact color codes; keep them consistent. A relative variance with a negative denominator is `N/A`, not a mathematically computed percentage.
 

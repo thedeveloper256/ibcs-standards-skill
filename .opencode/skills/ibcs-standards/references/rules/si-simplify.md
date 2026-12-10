@@ -32,9 +32,9 @@ Completely avoid elements, such as pictures, backgrounds, and logos, that do not
 
 **Why.** Any background color or pattern reduces contrast and makes text harder to read.
 
-**Apply.** Use a plain background for the page and for chart/table areas. If a fill is needed to group content, keep it light and keep text off the fill.
+**Apply.** Use a plain background for the page and for chart/table areas.
 
-**Exceptions / limits.** None stated in v2.0.
+**Exceptions / limits.** None stated in SI 1.2; EX 1.2 separately allows a light gray fill for totals/results rows where helpful (pp. 121, 125, 128).
 
 **Audit.** Are numbers and labels placed on a plain, high-contrast background?
 

@@ -9,8 +9,6 @@ param(
 
 $ErrorActionPreference = "Stop"
 $repo = "thedeveloper256/ibcs-standards-skill"
-$tempRoot = Join-Path $env:TEMP ("ibcs-standards-skill-" + [guid]::NewGuid().ToString("N"))
-$archive = Join-Path $tempRoot "ibcs-standards-skill.zip"
 
 if (-not $Ref) {
     throw "The -Ref value (or IBCS_SKILL_REF) cannot be empty."
@@ -22,6 +20,16 @@ if ($Ref -cnotmatch '^[A-Za-z0-9._/-]+\z' -or $Ref.Contains('..')) {
 if ($Global) {
     $Target = Join-Path $HOME ".config/opencode/skills/ibcs-standards"
 }
+
+# -Force deletes the target, so only a folder named exactly ibcs-standards may be used.
+$targetLeaf = ($Target.TrimEnd([char[]]@('\', '/')) -split '[\\/]')[-1]
+if ($targetLeaf -cne "ibcs-standards") {
+    throw "Target folder must be named ibcs-standards"
+}
+
+$tempBase = if ($env:TEMP) { $env:TEMP } else { [System.IO.Path]::GetTempPath() }
+$tempRoot = Join-Path $tempBase ("ibcs-standards-skill-" + [guid]::NewGuid().ToString("N"))
+$archive = Join-Path $tempRoot "ibcs-standards-skill.zip"
 
 New-Item -ItemType Directory -Path $tempRoot -Force | Out-Null
 

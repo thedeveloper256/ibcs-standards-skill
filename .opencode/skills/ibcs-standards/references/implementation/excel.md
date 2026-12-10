@@ -11,7 +11,7 @@ Excel natively supports:
 - solid fills, no fill, borders, and pattern fills on many chart elements;
 - data labels with custom number formats and label positions;
 - tables with custom number formats, borders, and conditional formatting;
-- small multiples in Microsoft 365 for some chart types, or separate charts aligned manually;
+- no native small-multiples chart; small multiples are built from duplicated, aligned charts;
 - pattern fills in cells (Format Cells → Fill → Pattern Style);
 - data bars in cells (conditional formatting).
 
@@ -21,7 +21,7 @@ The core chart engine has important limits for IBCS:
 - **Outline-only columns:** possible by setting the series fill to **No Fill** and adding a border, but the border applies to the series and may not survive every chart type/export cleanly.
 - **Hatch:** pattern fill is available for many chart elements, but the available patterns and their scaling are limited; it is not a precise SVG hatch. Test print/PDF output.
 - **True pins:** no native pin chart; use a very narrow column/bar series, or shapes/error bars.
-- **Small multiples:** version-dependent; manual alignment is often needed.
+- **Small multiples:** Excel has no native small-multiples chart; duplicate the chart per category and align the panels manually.
 
 ## IBCS mapping
 
@@ -36,7 +36,7 @@ The core chart engine has important limits for IBCS:
 | Variance green/red/blue | Per-point fills or conditional formatting | Native. |
 | Zero baseline | Axis Minimum = 0 | Native. |
 | Scale band | Shape overlay or a stacked area/column helper series | Workaround. |
-| Small multiples | Microsoft 365 feature or aligned separate charts | Version-dependent. |
+| Small multiples | Duplicated, aligned charts with identical fixed axis scales | Workaround. |
 | Table bars | Data bars or shape overlays | Partial. |
 
 ## Limitations and workarounds
@@ -101,8 +101,8 @@ Use one decimal sign and one thousands delimiter consistently. Do not mix `1,234
 
 ### Small multiples
 
-- Use **Insert** → **Small Multiples** if your Excel version offers it for the chart type; otherwise duplicate the chart for each category.
-- Set the same **Minimum**, **Maximum**, and **Major unit** on every value axis.
+- Excel has no native small-multiples chart. Duplicate the chart once per category.
+- Set the same fixed **Minimum**, **Maximum**, and **Major unit** on every value axis. Do not leave any panel on **Auto**.
 - Align chart areas and plot areas precisely; use the same category order.
 - Put one shared legend and one shared title on the page, not one per panel.
 

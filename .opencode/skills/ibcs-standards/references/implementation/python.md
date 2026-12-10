@@ -48,8 +48,12 @@ Illustrative patterns for matplotlib and plotly. APIs and rendering behavior var
 
 ## Limitations and workarounds
 
-- **Hatch color:** matplotlib ties hatch color to `edgecolor` (and sometimes a global `hatch.color`). If you need a different hatch and border color, use `matplotlib.rc_context` or draw a second outline patch. Test the export.
-- **Hatch density:** controlled by repeating characters (`/`, `//`, `///`). Hatch line width is a global rcParam (`hatch.linewidth`), not a per-artist property.
+- **Hatch color (version-dependent):**
+  - matplotlib 3.11+ supports per-patch `hatchcolor=` and `hatch_linewidth=` (for example `ax.bar(..., hatch='///', hatchcolor='#4D4D4D', hatch_linewidth=0.8)`), and `Patch.set_hatch_linewidth` for existing patches. Hatch and border colors can then differ on the same bar.
+  - The `hatch.color` and `hatch.linewidth` rcParams only set the creation-time default for new patches; they do not restyle existing artists.
+  - On older versions, hatch color follows `edgecolor` (and the `hatch.color` rcParam). If you need a different hatch and border color there, use `matplotlib.rc_context` or draw a second outline patch.
+  - Test the export in the version you ship.
+- **Hatch density:** controlled by repeating characters (`/`, `//`, `///`). Hatch line width is set per patch on 3.11+ (see above) and via the `hatch.linewidth` rcParam as a creation-time default on older versions.
 - **Per-series widths:** matplotlib supports different widths per call/bar, but a single `bar` call with an array of widths can make legends and grouping awkward. Draw series separately and build the legend manually.
 - **Plotly patterns:** `marker.pattern` support depends on plotly version and renderer; static image exporters may not render patterns. Always inspect the exported PDF/PNG, not only the browser preview.
 - **Plotly waterfall:** the built-in waterfall is convenient but its automatic totals/connectors may not match IBCS exactly. You can build a manual waterfall with `go.Bar` and `base=` for full control.
@@ -67,9 +71,9 @@ import numpy as np
 
 months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
           "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-ac = np.array([9.8, 10.1, 10.6, 10.9, 11.2, 11.4, 10.9, 10.5, 11.0, 10.6, 10.2, 11.2])
-pl = np.array([10.2, 10.4, 10.9, 11.1, 11.5, 11.8, 11.3, 11.0, 11.4, 11.2, 11.0, 12.8])
-# Illustrative monthly path: totals match Example 1 (AC 128.4, PL 134.6), but the Q4/H2 path is not identical.
+ac = np.array([8.4, 9.7, 10.1, 11.0, 10.8, 11.9, 11.3, 10.6, 11.1, 10.9, 11.0, 11.6])
+pl = np.array([8.1, 9.9, 10.5, 10.8, 11.3, 12.4, 11.5, 10.9, 11.6, 12.0, 12.4, 13.2])
+# Illustrative monthly path: totals (AC 128.4, PL 134.6), H1/H2 and Q4 variances match Example 1.
 x = np.arange(len(months))
 abs_var = ac - pl
 # NaN = N/A: skip the pin and label it N/A; do not plot a misleading 0%.
@@ -134,7 +138,7 @@ fig, (ax_pins, ax_abs, ax_base) = plt.subplots(
 # Pin body = impact hue; pin head = minuend scenario fill (solid dark for AC).
 pin_colors = [variance_color(v, higher_is_better=True) for v in rel_var]
 ax_pins.bar(x, rel_var, width=0.10, color=pin_colors)
-ax_pins.scatter(x, rel_var, marker="s", s=18, color="#4D4D4D", zorder=3)
+ax_pins.scatter(x, rel_var, marker="s", s=60, color="#4D4D4D", zorder=3)
 ax_pins.axhline(0, color="#4D4D4D", linewidth=0.8)
 ax_pins.set_ylim(pin_lo, pin_hi)  # percent: its own unit, not shared with EUR m
 ax_pins.set_ylabel("ΔPL%")
@@ -142,6 +146,12 @@ ax_pins.tick_params(labelbottom=False)
 for xi, v in zip(x, rel_var):
     if np.isnan(v):
         ax_pins.annotate("N/A", (xi, 0), ha="center", va="bottom", fontsize=7)
+    else:
+        # Signed label beside the pin head: above for >= 0, below for < 0.
+        up = v >= 0
+        ax_pins.annotate(f"{v:+.1f}%", (xi, v), xytext=(0, 6 if up else -6),
+                         textcoords="offset points", ha="center",
+                         va="bottom" if up else "top", fontsize=7)
 
 # Middle tier: absolute variance, same width and scale as the base tier.
 abs_colors = [variance_color(v, higher_is_better=True) for v in abs_var]
@@ -150,6 +160,12 @@ ax_abs.axhline(0, color="#4D4D4D", linewidth=0.8)
 ax_abs.set_ylim(abs_lo, abs_hi)  # EUR m: same mEUR per unit of plot height as the base
 ax_abs.set_ylabel("ΔPL")
 ax_abs.tick_params(labelbottom=False)
+for xi, v in zip(x, abs_var):
+    # Signed label at the bar end: above for >= 0, below for < 0.
+    up = v >= 0
+    ax_abs.annotate(f"{v:+.1f}", (xi, v), xytext=(0, 2 if up else -2),
+                    textcoords="offset points", ha="center",
+                    va="bottom" if up else "top", fontsize=7)
 
 # Bottom tier: primary grouped columns, each 2/3 category width, reference behind.
 pl_bars = ax_base.bar(x + 0.08, pl, width=w, facecolor="none", edgecolor="#4D4D4D",
