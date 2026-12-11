@@ -66,7 +66,8 @@ The copy in this repo is at `.opencode/skills/ibcs-standards/`. Copy that folder
 Also in the repo:
 
 - `AGENTS.md`: a pointer for Codex-style and other `AGENTS.md`-based harnesses.
-- `scripts/verify_skill.py`: structural verifier. It checks the exact rule counts, the full rule-entry schema including `See also`, numeric source pages, all 35 top-level overviews, rule and completeness-map titles and page consistency, skill-local Markdown and asset references, chart and table citations, required bold glossary headwords, hatch-token semantics, and the narrow EX 2.1, CH 5, and pin-wording checks. It auto-detects `.opencode/`, `.claude/`, `.agents/`, or `skills/`, and accepts `--skill-dir` for any other location.
+- `scripts/verify_skill.py`: structural verifier. It checks the exact rule counts, the full rule-entry schema including `See also`, numeric source pages (each cited page must fall within its chapter's page range), all 35 top-level overviews, rule and completeness-map titles and page consistency, skill-local Markdown and asset references, chart and table citations, required bold glossary headwords, hatch-token semantics, and the narrow EX 2.1, CH 5, and pin-wording checks. It auto-detects `.opencode/`, `.claude/`, `.agents/`, or `skills/`, and accepts `--skill-dir` for any other location. `--spec PATH` checks against a different design spec than the default, and `--allow-missing` reports missing files as `NOTE` lines instead of failures, for partial copies of the package.
+- `.github/workflows/verify.yml`: GitHub Actions workflow that runs the verifier and the unit tests on Ubuntu and Windows.
 - `scripts/install-skill.ps1` and `scripts/install-skill.sh`: one-command installers.
 - `tests/test_verify_skill.py`: mutation tests that run the verifier against throwaway copies of the skill package.
 - `tests/test_installers.py`: end-to-end tests for both installers, using local archive fixtures and stubbed download transport instead of the network.
@@ -107,6 +108,8 @@ curl -fsSL https://raw.githubusercontent.com/thedeveloper256/ibcs-standards-skil
 Use `--global` with the bash script, or `-Global` with the PowerShell script, for a global OpenCode install.
 
 ### Reinstall or upgrade
+
+The target folder must be named `ibcs-standards`. Both installers refuse any other name (PowerShell throws, bash exits with status 2), so `--force` or `-Force` can never delete an unrelated folder.
 
 Both installers keep an existing skill folder and stop unless you pass the force flag. Add `-Force` for PowerShell or `--force` for bash to replace it:
 

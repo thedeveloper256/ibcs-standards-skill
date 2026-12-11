@@ -115,7 +115,7 @@ This catalog is the working selection guide for IBCS visuals. It covers the char
 ### Stacked bar
 
 - **Purpose:** Show the composition of a total across structure categories.
-- **Anatomy:** Vertical category axis; bars divided into segments; legends above the top bar or below the bottom bar, horizontally centered; segment labels inside; total label to the right of positive bars / left of negative bars; most important series at the axis.
+- **Anatomy:** Vertical category axis; bars divided into segments; legends above the top bar, horizontally centered; segment labels inside; total label to the right of positive bars / left of negative bars; most important series at the axis.
 - **Use when:** Multiple series, all values have the same sign, and composition matters.
 - **Avoid when:** Mixed signs; too many series; values vary too much.
 - **Variants:** 100% stacked bars; stacked bars with plan/forecast notation.

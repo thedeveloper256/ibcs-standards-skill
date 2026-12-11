@@ -26,7 +26,7 @@ Development evaluation of the `ibcs-standards` skill for closed-book use. These 
 - Task 1 scores 9/9 in the current run; the earlier shared-legend omission is resolved.
 - Task 0’s current answer was concise and omitted percentage points, `N/A`, and the full grayscale fallback triad. The skill contains those details in `SKILL.md` and `semantic-notation.md`; this is an answer-completeness variance, not a missing rule.
 - No invented rule IDs appeared in the current run.
-- The structural harness passes: 35 top-level overviews, 105 sub-rules, 105 mapped IDs with matching titles and source pages, the full rule-entry schema including `See also`, resolvable skill-local Markdown and asset references, chart and table citations, glossary headwords, hatch-token semantics, and the narrow EX 2.1, CH 5, and pin-wording checks. It checks package structure only; it does not reproduce the evaluation scores or verify figure-only details.
+- The structural harness passes: 35 top-level overviews, 105 sub-rules, 105 mapped IDs with matching titles and consistent source pages within each chapter's page range, the full rule-entry schema including `See also`, resolvable skill-local Markdown and asset references, chart and table citations, glossary headwords, hatch-token semantics, and the narrow EX 2.1, CH 5, and pin-wording checks. It checks package structure only; it does not reproduce the evaluation scores or verify figure-only details.
 
 ## Verify structure
 

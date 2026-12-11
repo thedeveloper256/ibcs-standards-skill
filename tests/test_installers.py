@@ -8,8 +8,9 @@ The installers are exercised as real subprocesses. Network transport is stubbed:
   and records its URL.
 
 Real ``Expand-Archive`` / ``tar`` extraction is allowed to run against those
-local fixtures. All temp state (TEMP, HOME, TMPDIR, install targets) lives under
-a per-test directory, so no real user temp or global install location is used.
+local fixtures. All temp state (TEMP, HOME, USERPROFILE, TMPDIR, install
+targets) lives under a per-test directory, so no real user temp or global
+install location is used.
 """
 from __future__ import annotations
 
@@ -35,6 +36,9 @@ MARKER_TEXT = "fixture-marker-payload\n"
 STUB_MISSING = "IBCS_CURL_STUB_MISSING"
 INVALID_REFS = ["../evil", "main?x=1", "a b", "v1..2", "main;rm -rf x"]
 SLASH_REF = "release/v1.0"
+SKILL_NAME = "ibcs-standards"
+NAME_GUARD_MESSAGE = "Target folder must be named ibcs-standards"
+HOME_MISMATCH_EXIT = 97
 
 PS_EXE = shutil.which("powershell") or shutil.which("pwsh")
 BASH_EXE = shutil.which("bash")
@@ -100,6 +104,10 @@ class _InstallerCase(unittest.TestCase):
             build_fixture_tree(self.root / "tar-src"), self.root / "fixture.tar.gz"
         )
 
+    def target_for(self, case: str) -> Path:
+        """Install target for a test case; the leaf must be the skill folder name."""
+        return self.work / case / SKILL_NAME
+
     def assert_installed(self, target: Path, marker: str = MARKER_TEXT) -> None:
         self.assertTrue((target / "SKILL.md").is_file(), msg=f"missing SKILL.md in {target}")
         marker_file = target / SKILL_MARKER
@@ -125,6 +133,11 @@ class PowerShellInstallerTest(_InstallerCase):
                     "    foreach ($Property in $Json.PSObject.Properties) {",
                     "        $Params[$Property.Name] = $Property.Value",
                     "    }",
+                    "}",
+                    "# Refuse to run anywhere except the temp home the test set up.",
+                    "if (-not ($HOME -ieq $env:IBCS_EXPECT_HOME)) {",
+                    "    [Console]::Error.WriteLine(\"HOME mismatch: '$HOME' is not '$env:IBCS_EXPECT_HOME'\")",
+                    f"    exit {HOME_MISMATCH_EXIT}",
                     "}",
                     "function Invoke-WebRequest {",
                     "    param([string]$Uri, [string]$OutFile, [switch]$UseBasicParsing)",
@@ -153,6 +166,8 @@ class PowerShellInstallerTest(_InstallerCase):
         env["TEMP"] = str(self.temp_dir)
         env["TMP"] = str(self.temp_dir)
         env["HOME"] = str(self.home)
+        env["USERPROFILE"] = str(self.home)
+        env["IBCS_EXPECT_HOME"] = str(self.home)
         env["IBCS_INSTALLER"] = str(PS_SCRIPT)
         env["IBCS_STUB_LOG"] = str(self.log)
         env["IBCS_STUB_FIXTURE"] = str(self.zip_fixture)
@@ -208,11 +223,18 @@ class PowerShellInstallerTest(_InstallerCase):
             records.append((uri, out_file))
         return records
 
+    def temp_leftovers(self) -> list[str]:
+        return [
+            path.name
+            for path in self.temp_dir.iterdir()
+            if path.name.startswith("ibcs-standards-skill-")
+        ]
+
     def test_archive_lives_in_unique_temp_tree_and_preexisting_zip_survives(self) -> None:
         preexisting = self.temp_dir / "ibcs-standards-skill.zip"
         preexisting.write_bytes(b"pre-existing-archive")
 
-        target = self.work / "installed-skill"
+        target = self.target_for("installed-skill")
         result = self.run_installer(["-Target", str(target)])
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
 
@@ -256,8 +278,20 @@ class PowerShellInstallerTest(_InstallerCase):
         )
         self.assert_installed(target)
 
+    def test_global_installs_under_user_profile_home(self) -> None:
+        result = self.run_installer(["-Global"])
+        if result.returncode == HOME_MISMATCH_EXIT:
+            self.fail(
+                "wrapper $HOME did not match the temp home; refusing to run -Global "
+                f"(nothing was installed):\n{result.stdout}{result.stderr}"
+            )
+        self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+
+        installed = self.home / ".config" / "opencode" / "skills" / "ibcs-standards"
+        self.assert_installed(installed)
+
     def test_ref_env_selects_archive_url(self) -> None:
-        target = self.work / "env-ref-skill"
+        target = self.target_for("env-ref-skill")
         result = self.run_installer(["-Target", str(target)], ref_env="v1.2.3")
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
 
@@ -267,7 +301,7 @@ class PowerShellInstallerTest(_InstallerCase):
         self.assert_installed(target)
 
     def test_explicit_ref_overrides_environment(self) -> None:
-        target = self.work / "explicit-ref-skill"
+        target = self.target_for("explicit-ref-skill")
         result = self.run_installer(
             ["-Target", str(target), "-Ref", "deadbeefcafe"], ref_env="v-env"
         )
@@ -281,7 +315,7 @@ class PowerShellInstallerTest(_InstallerCase):
         self.assert_installed(target)
 
     def test_default_ref_is_main(self) -> None:
-        target = self.work / "default-ref-skill"
+        target = self.target_for("default-ref-skill")
         result = self.run_installer(["-Target", str(target)])
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
 
@@ -291,8 +325,8 @@ class PowerShellInstallerTest(_InstallerCase):
         self.assert_installed(target)
 
     def test_force_is_required_to_replace_existing_target(self) -> None:
-        target = self.work / "existing-skill"
-        target.mkdir()
+        target = self.target_for("existing-skill")
+        target.mkdir(parents=True)
         (target / SKILL_MARKER).write_text("old-install\n", encoding="utf-8")
 
         blocked = self.run_installer(["-Target", str(target)])
@@ -303,35 +337,55 @@ class PowerShellInstallerTest(_InstallerCase):
         self.assertEqual(forced.returncode, 0, msg=forced.stdout + forced.stderr)
         self.assert_installed(target)
 
+    def test_force_refuses_folder_not_named_ibcs_standards(self) -> None:
+        victim = self.work / "victim"
+        victim.mkdir()
+        sentinel = victim / "sentinel.txt"
+        sentinel.write_text("keep me\n", encoding="utf-8")
+
+        result = self.run_installer(["-Target", str(victim), "-Force"])
+        output = result.stdout + result.stderr
+        self.assertNotEqual(result.returncode, 0, msg=output)
+        self.assertIn(NAME_GUARD_MESSAGE, output)
+        self.assertTrue(sentinel.is_file(), msg="-Force deleted a folder not named ibcs-standards")
+        self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep me\n")
+        self.assertEqual(self.downloads(), [], msg="installer downloaded for a refused target")
+        self.assertEqual(self.temp_leftovers(), [], msg="temp tree created for a refused target")
+
+    def test_empty_ref_is_rejected(self) -> None:
+        target = self.target_for("empty-ref")
+        result = self.run_installer(["-Target", str(target), "-Ref", ""])
+        output = result.stdout + result.stderr
+        self.assertNotEqual(result.returncode, 0, msg=output)
+        self.assertIn("cannot be empty", output)
+        self.assertEqual(self.downloads(), [], msg="installer downloaded with an empty ref")
+        self.assertFalse(target.exists(), msg=f"target created for an empty ref: {target}")
+
     def assert_rejected(self, result: subprocess.CompletedProcess[str], target: Path) -> None:
         output = result.stdout + result.stderr
         self.assertNotEqual(result.returncode, 0, msg=output)
         self.assertIn("Invalid ref", output)
         self.assertEqual(self.downloads(), [], msg="installer downloaded with an invalid ref")
         self.assertFalse(target.exists(), msg=f"target created for an invalid ref: {target}")
-        leftovers = [
-            path.name
-            for path in self.temp_dir.iterdir()
-            if path.name.startswith("ibcs-standards-skill-")
-        ]
+        leftovers = self.temp_leftovers()
         self.assertEqual(leftovers, [], msg=f"temp tree created for an invalid ref: {leftovers}")
 
     def test_invalid_env_ref_is_rejected_before_download(self) -> None:
         for index, ref in enumerate(INVALID_REFS):
             with self.subTest(ref=ref):
-                target = self.work / f"invalid-env-{index}"
+                target = self.target_for(f"invalid-env-{index}")
                 result = self.run_installer(["-Target", str(target)], ref_env=ref)
                 self.assert_rejected(result, target)
 
     def test_invalid_explicit_ref_overrides_valid_env_and_is_rejected(self) -> None:
-        target = self.work / "invalid-explicit"
+        target = self.target_for("invalid-explicit")
         result = self.run_installer(
             ["-Target", str(target), "-Ref", "../../other/repo"], ref_env="main"
         )
         self.assert_rejected(result, target)
 
     def test_slash_ref_is_accepted(self) -> None:
-        target = self.work / "slash-ref-skill"
+        target = self.target_for("slash-ref-skill")
         result = self.run_installer(["-Target", str(target)], ref_env=SLASH_REF)
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
 
@@ -488,7 +542,7 @@ class BashInstallerTest(_InstallerCase):
         return [line for line in self.log.read_text(encoding="utf-8").splitlines() if line]
 
     def test_ref_env_selects_tar_gz_archive_and_installs(self) -> None:
-        target = self.work / "bash-skill"
+        target = self.target_for("bash-skill")
         result = self.run_installer([str(target)], ref_env="v2.0.0")
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
 
@@ -498,7 +552,7 @@ class BashInstallerTest(_InstallerCase):
         self.assert_installed(target)
 
     def test_default_ref_is_main(self) -> None:
-        target = self.work / "bash-default-skill"
+        target = self.target_for("bash-default-skill")
         result = self.run_installer([str(target)])
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
 
@@ -524,8 +578,8 @@ class BashInstallerTest(_InstallerCase):
         self.assert_installed(installed)
 
     def test_force_is_required_to_replace_existing_target(self) -> None:
-        target = self.work / "bash-existing-skill"
-        target.mkdir()
+        target = self.target_for("bash-existing-skill")
+        target.mkdir(parents=True)
         (target / SKILL_MARKER).write_text("old-install\n", encoding="utf-8")
 
         blocked = self.run_installer([str(target)])
@@ -536,10 +590,57 @@ class BashInstallerTest(_InstallerCase):
         self.assertEqual(forced.returncode, 0, msg=forced.stdout + forced.stderr)
         self.assert_installed(target)
 
+    def test_force_refuses_folder_not_named_ibcs_standards(self) -> None:
+        victim = self.work / "victim"
+        victim.mkdir()
+        sentinel = victim / "sentinel.txt"
+        sentinel.write_text("keep me\n", encoding="utf-8")
+
+        result = self.run_installer([str(victim), "--force"])
+        output = result.stdout + result.stderr
+        self.assertNotEqual(result.returncode, 0, msg=output)
+        self.assertIn(NAME_GUARD_MESSAGE, output)
+        self.assertTrue(sentinel.is_file(), msg="--force deleted a folder not named ibcs-standards")
+        self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep me\n")
+        self.assertEqual(self.downloads(), [], msg="installer downloaded for a refused target")
+
+    def test_force_with_trailing_slash_replaces_link_not_its_target(self) -> None:
+        real = self.work / "real-skill"
+        real.mkdir()
+        sentinel = real / "sentinel.txt"
+        sentinel.write_text("keep me\n", encoding="utf-8")
+
+        case_dir = self.work / "case"
+        case_dir.mkdir()
+        link = case_dir / SKILL_NAME
+        try:
+            os.symlink(real, link, target_is_directory=True)
+        except OSError:
+            self.skipTest("symlink creation is not permitted on this platform")
+
+        result = self.run_installer([str(link) + "/", "--force"])
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, msg=output)
+        self.assertTrue(sentinel.is_file(), msg="--force followed the link and deleted its target")
+        self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep me\n")
+        self.assertFalse(link.is_symlink(), msg="link was not replaced by a real directory")
+        self.assertTrue(link.is_dir(), msg=f"no directory installed at {link}")
+        self.assert_installed(link)
+        self.assertFalse(
+            (link / SKILL_NAME).exists(), msg="skill was nested inside ibcs-standards/ibcs-standards"
+        )
+
+    def test_unknown_option_is_rejected(self) -> None:
+        result = self.run_installer(["--bogus"])
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 2, msg=output)
+        self.assertIn("Unknown option", output)
+        self.assertEqual(self.downloads(), [], msg="installer downloaded for an unknown option")
+
     def test_invalid_env_ref_is_rejected_before_download(self) -> None:
         for index, ref in enumerate(INVALID_REFS):
             with self.subTest(ref=ref):
-                target = self.work / f"bash-invalid-{index}"
+                target = self.target_for(f"bash-invalid-{index}")
                 result = self.run_installer([str(target)], ref_env=ref)
                 output = result.stdout + result.stderr
                 self.assertNotEqual(result.returncode, 0, msg=output)
@@ -548,7 +649,7 @@ class BashInstallerTest(_InstallerCase):
                 self.assertFalse(target.exists(), msg=f"target created for an invalid ref: {target}")
 
     def test_slash_ref_is_accepted(self) -> None:
-        target = self.work / "bash-slash-ref-skill"
+        target = self.target_for("bash-slash-ref-skill")
         result = self.run_installer([str(target)], ref_env=SLASH_REF)
         self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
 

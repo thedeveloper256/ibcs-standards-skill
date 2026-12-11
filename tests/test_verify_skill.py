@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VERIFIER = ROOT / "scripts" / "verify_skill.py"
 PACKAGE = ROOT / ".opencode" / "skills" / "ibcs-standards"
+SPEC = ROOT / "docs" / "superpowers" / "specs" / "2026-10-20-ibcs-standards-skill-design.md"
 
 
 def run_verifier(
@@ -193,6 +194,66 @@ class CompletenessMapTests(VerifierTest):
             "| SI 1.1 | Avoid cluttered layouts | rules/si-simplify.md | p. 99. |",
         )
         self.assert_failure("SI 1.1 completeness map source page")
+
+
+class PageRangeTests(VerifierTest):
+    SI_RULE = "references/rules/si-simplify.md"
+    SI_MAP = "references/completeness-map.md"
+    SI_RULE_SOURCE = "**Source.** p. 16."
+    SI_MAP_ROW = "| SI 1.1 | Avoid cluttered layouts | rules/si-simplify.md | p. 16. |"
+
+    def set_si_1_1_page(self, page: str) -> None:
+        self.replace(self.SI_RULE, self.SI_RULE_SOURCE, f"**Source.** {page}.")
+        self.replace(
+            self.SI_MAP,
+            self.SI_MAP_ROW,
+            f"| SI 1.1 | Avoid cluttered layouts | rules/si-simplify.md | {page}. |",
+        )
+
+    def test_page_outside_any_chapter_consistent_fails(self) -> None:
+        self.set_si_1_1_page("p. 999")
+        self.assert_failure("SI 1.1 source p. 999 is outside SI chapter pages 16-23")
+
+    def test_page_in_other_chapter_consistent_fails(self) -> None:
+        self.set_si_1_1_page("p. 70")
+        self.assert_failure("SI 1.1 source p. 70 is outside SI chapter pages 16-23")
+
+    def test_reversed_page_range_fails(self) -> None:
+        self.set_si_1_1_page("p. 17–16")
+        self.assert_failure("SI 1.1 source p. 17-16 is reversed")
+
+    def test_later_page_in_list_is_checked(self) -> None:
+        self.set_si_1_1_page("pp. 16, 999")
+        self.assert_failure("SI 1.1 source p. 999 is outside SI chapter pages 16-23")
+
+    def test_range_end_is_checked(self) -> None:
+        self.set_si_1_1_page("p. 16—99")
+        self.assert_failure("SI 1.1 source p. 16-99 is outside SI chapter pages 16-23")
+
+    def test_completeness_map_page_outside_chapter_fails(self) -> None:
+        self.replace(
+            self.SI_MAP,
+            self.SI_MAP_ROW,
+            "| SI 1.1 | Avoid cluttered layouts | rules/si-simplify.md | p. 999. |",
+        )
+        self.assert_failure(
+            "SI 1.1 completeness map source p. 999 is outside SI chapter pages 16-23"
+        )
+
+
+class SpecOptionTests(VerifierTest):
+    def test_renamed_appendix_a_heading_exits_cleanly(self) -> None:
+        spec = SPEC.read_text(encoding="utf-8")
+        self.assertIn("## Appendix A", spec)
+        spec_copy = Path(self._temp.name) / "spec.md"
+        spec_copy.write_text(
+            spec.replace("## Appendix A", "## Appendix Z", 1), encoding="utf-8"
+        )
+        result = run_verifier(self.skill, "--spec", str(spec_copy))
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, msg=output)
+        self.assertNotIn("Traceback", output)
+        self.assertIn("missing the '## Appendix A' heading", output)
 
 
 class MarkdownReferenceTests(VerifierTest):

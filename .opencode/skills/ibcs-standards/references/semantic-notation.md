@@ -72,6 +72,7 @@ This is the working reference for IBCS notation. It encodes content so that simi
 - If ambiguous, write `(AC-PL)%` or `(FC-PL)%`.
 - Put `+` on positive values.
 - Display as a **thin pin** (vertical pin for structure, horizontal pin for time).
+- **Pin naming:** the source uses two schemes. UN 4.1 (p. 54) names pins by the orientation of the thin bar (thin columns = "vertical pins", thin bars = "horizontal pins"). EX 1.1 (pp. 102, 110) names them by chart axis (a time series of thin columns = "horizontal pin chart", a structure of thin bars = "vertical pin chart"). This skill uses the axis scheme for chart names, as above; when quoting UN 4.1, say "thin column" or "thin bar" explicitly to avoid the clash.
 - The **pin body** is colored by impact (green/red/blue); the **pin head** uses the minuend's scenario fill (solid dark for AC, hatched for FC, outlined for PL).
 - The axis shows the reference scenario.
 - Use `N/A` when a relative variance cannot be interpreted, such as a positive value compared with a negative denominator. Do not compute a misleading percentage.
