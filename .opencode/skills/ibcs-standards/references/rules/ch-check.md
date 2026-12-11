@@ -86,7 +86,7 @@ Displaying values differing by orders of magnitude can be challenging. Use creat
 
 **Apply.** Use a creative component only when the encoded measure stays proportional to its value and the comparison stays truthful. Figure CH 2.2 (p. 70) shows the source's examples: a column built from a grid of unit squares (pictogram units) and a folded (bent) column. Explain the construction. Derived recommendation, not CH 2.2 text: because CH 3.1 and CH 3.2 require areas and volumes to be proportional to value, apply the same proportionality test to any 2D or 3D component used here.
 
-**Exceptions / limits.** None stated in v2.0. Derived recommendation, not CH 2.2 text: the proportionality condition follows from the separation of area and volume encodings in CH 3.1 and CH 3.2; do not let such components make areas, diameters, or volumes encode values misleadingly.
+**Exceptions / limits.** This rule must be kept clearly separate from the principles of CH 3 (p. 70). Derived recommendation, not CH 2.2 text: the proportionality condition follows from that separation from CH 3.1 and CH 3.2; do not let such components make areas, diameters, or volumes encode values misleadingly.
 
 **Audit.** Does the creative component preserve a truthful, explainable relationship between the visual and the values? Is it clearly not a misleading area/volume representation?
 

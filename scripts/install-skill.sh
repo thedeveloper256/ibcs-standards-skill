@@ -48,6 +48,9 @@ if [ "$target_leaf" != "ibcs-standards" ]; then
   echo "Target folder must be named ibcs-standards" >&2
   exit 2
 fi
+# Use the same trimmed path that passed the guard for every later operation, so
+# a trailing slash cannot make rm/cp act on a symlink's target.
+TARGET="$target_trimmed"
 
 TMP="$(mktemp -d)"
 cleanup() {
@@ -70,9 +73,14 @@ if [ ! -d "$SOURCE" ]; then
   exit 1
 fi
 
-if [ -e "$TARGET" ]; then
+if [ -e "$TARGET" ] || [ -L "$TARGET" ]; then
   if [ "$FORCE" -eq 1 ]; then
-    rm -rf "$TARGET"
+    if [ -L "$TARGET" ]; then
+      # Remove only the link itself, never the directory it points to.
+      rm -f "$TARGET"
+    else
+      rm -rf "$TARGET"
+    fi
   else
     echo "Target already exists: $TARGET. Re-run with --force to replace it." >&2
     exit 1

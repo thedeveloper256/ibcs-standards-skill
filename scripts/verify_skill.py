@@ -126,7 +126,7 @@ PAGE_PATTERN = r"p\.\s*(\d+)(?:\s*[–-]\s*(\d+))?"
 CHAPTER_PAGES = {
     "SI": (16, 23),
     "UN": (24, 67),
-    "CH": (68, 77),
+    "CH": (68, 75),
     "SA": (78, 86),
     "ST": (87, 95),
     "EX": (96, 142),
@@ -168,26 +168,32 @@ def page_citation(text: str) -> str | None:
     return f"p. {match.group(1)}"
 
 
-def page_span(text: str) -> tuple[int, int] | None:
-    match = re.search(PAGE_PATTERN, text)
-    if not match:
-        return None
-    start = int(match.group(1))
-    end = int(match.group(2)) if match.group(2) else start
-    return start, end
+PAGE_RANGE = r"\d+(?:\s*[–—-]\s*\d+)?"
+PAGE_LIST = re.compile(
+    rf"\bpp?\.\s*({PAGE_RANGE}(?:\s*(?:,|and|&)\s*{PAGE_RANGE})*)"
+)
 
 
-def check_page_range(label: str, page: str, span: tuple[int, int], prefix: str) -> None:
-    start, end = span
-    if start > end:
-        fail(f"{label} {page} is reversed: start {start} is after end {end}")
-        return
+def page_spans(text: str) -> list[tuple[int, int]]:
+    """Every page or page range cited after "p." or "pp." in text."""
+    spans = []
+    for group in PAGE_LIST.finditer(text):
+        for start, end in re.findall(r"(\d+)(?:\s*[–—-]\s*(\d+))?", group.group(1)):
+            spans.append((int(start), int(end) if end else int(start)))
+    return spans
+
+
+def check_page_range(label: str, text: str, prefix: str) -> None:
     low, high = CHAPTER_PAGES[prefix]
-    if start < low or end > high:
-        fail(
-            f"{label} {page} is outside {prefix} chapter pages "
-            f"{low}-{high}"
-        )
+    for start, end in page_spans(text):
+        page = f"p. {start}" if start == end else f"p. {start}-{end}"
+        if start > end:
+            fail(f"{label} {page} is reversed: start {start} is after end {end}")
+        elif start < low or end > high:
+            fail(
+                f"{label} {page} is outside {prefix} chapter pages "
+                f"{low}-{high}"
+            )
 
 
 def strip_fenced_blocks(text: str) -> str:
@@ -351,7 +357,7 @@ def main() -> int:
                     f"{source_value!r}"
                 )
             else:
-                check_page_range(f"{rule_id} source", page, page_span(source_value), prefix)
+                check_page_range(f"{rule_id} source", source_value, prefix)
             rule_pages[rule_id] = page
 
             if rule_id in {"CH 5.1", "CH 5.2"}:
@@ -415,12 +421,10 @@ def main() -> int:
             for rule_id, title, _, source in rows:
                 title = title.strip()
                 page = page_citation(source)
-                span = page_span(source)
-                if span is not None and page is not None:
+                if page is not None:
                     check_page_range(
                         f"{rule_id} completeness map source",
-                        page,
-                        span,
+                        source,
                         rule_id.split()[0],
                     )
                 elif rule_id not in rule_pages:

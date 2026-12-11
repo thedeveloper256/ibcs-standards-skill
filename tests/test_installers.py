@@ -604,6 +604,32 @@ class BashInstallerTest(_InstallerCase):
         self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep me\n")
         self.assertEqual(self.downloads(), [], msg="installer downloaded for a refused target")
 
+    def test_force_with_trailing_slash_replaces_link_not_its_target(self) -> None:
+        real = self.work / "real-skill"
+        real.mkdir()
+        sentinel = real / "sentinel.txt"
+        sentinel.write_text("keep me\n", encoding="utf-8")
+
+        case_dir = self.work / "case"
+        case_dir.mkdir()
+        link = case_dir / SKILL_NAME
+        try:
+            os.symlink(real, link, target_is_directory=True)
+        except OSError:
+            self.skipTest("symlink creation is not permitted on this platform")
+
+        result = self.run_installer([str(link) + "/", "--force"])
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 0, msg=output)
+        self.assertTrue(sentinel.is_file(), msg="--force followed the link and deleted its target")
+        self.assertEqual(sentinel.read_text(encoding="utf-8"), "keep me\n")
+        self.assertFalse(link.is_symlink(), msg="link was not replaced by a real directory")
+        self.assertTrue(link.is_dir(), msg=f"no directory installed at {link}")
+        self.assert_installed(link)
+        self.assertFalse(
+            (link / SKILL_NAME).exists(), msg="skill was nested inside ibcs-standards/ibcs-standards"
+        )
+
     def test_unknown_option_is_rejected(self) -> None:
         result = self.run_installer(["--bogus"])
         output = result.stdout + result.stderr

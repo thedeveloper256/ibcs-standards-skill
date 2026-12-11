@@ -222,6 +222,14 @@ class PageRangeTests(VerifierTest):
         self.set_si_1_1_page("p. 17–16")
         self.assert_failure("SI 1.1 source p. 17-16 is reversed")
 
+    def test_later_page_in_list_is_checked(self) -> None:
+        self.set_si_1_1_page("pp. 16, 999")
+        self.assert_failure("SI 1.1 source p. 999 is outside SI chapter pages 16-23")
+
+    def test_range_end_is_checked(self) -> None:
+        self.set_si_1_1_page("p. 16—99")
+        self.assert_failure("SI 1.1 source p. 16-99 is outside SI chapter pages 16-23")
+
     def test_completeness_map_page_outside_chapter_fails(self) -> None:
         self.replace(
             self.SI_MAP,

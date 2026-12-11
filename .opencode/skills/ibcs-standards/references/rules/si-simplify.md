@@ -34,7 +34,7 @@ Completely avoid elements, such as pictures, backgrounds, and logos, that do not
 
 **Apply.** Use a plain background for the page and for chart/table areas.
 
-**Exceptions / limits.** None stated in SI 1.2; EX 1.2 separately allows a light gray fill for totals/results rows where helpful (pp. 121, 125, 128).
+**Exceptions / limits.** None stated in SI 1.2. Separately, the EX 1.2 table examples in the source use a light gray fill for totals columns and totals/results rows (pp. 121, 125, 128).
 
 **Audit.** Are numbers and labels placed on a plain, high-contrast background?
 
